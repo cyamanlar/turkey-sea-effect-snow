@@ -48,11 +48,13 @@ Data: ERA5-Land monthly means 1970–2022 over Türkiye (0.1°, 71 × 196 cells)
 | Black Sea SST | +0.54 / +0.52 °C | < 0.001 | The sea warms faster than the air over land |
 | Winter (DJF) snow depth, Türkiye mean | −0.95 / −0.98 cm | 0.053 | Decreasing, borderline significance |
 | Annual precipitation | −12.5 / −10.0 mm | 0.17 | No significant trend |
+| Winter (DJF) Black Sea SST − T850 (mean 9.8 °C) | −0.11 / −0.05 °C | 0.74 | No trend: in winter the air at 850 hPa warms about as fast as the sea |
 
-**What it means for sea-effect snow.** The sea warms faster than the air. The ingredient that matters is the sea–air
-temperature gap (SST − T850), so this is a relevant signal but not yet a result. The gap itself is measured next: first
-from monthly 850 hPa temperature (now in the download; `climate_trend.py` then reports the winter Black Sea SST − T850
-and its trend), then from 6-hourly data during cold-air outbreaks (share of time with SST − T850 ≥ 13 °C).
+**What it means for sea-effect snow.** Over the year the sea warms faster than the air over land, but the ingredient
+that matters is the winter sea–air gap over the Black Sea (SST − T850), and that gap shows no trend (1982–2022): the
+air at 850 hPa warms about as fast as the sea in winter. So the data do not support a simple "warmer sea, more
+sea-effect snow" story. The winter-mean gap (9.8 °C) stays below the 13 °C threshold because monthly means smooth out
+the cold-air outbreaks; the next step is 6-hourly data and the share of time with SST − T850 ≥ 13 °C.
 
 **A negative result, kept on purpose.** The machine-learning step (gradient boosting: winter snow depth from temperature
 and precipitation) has a holdout R² of −0.49, worse than simply using the average. With 53 winters, 13 test years and
