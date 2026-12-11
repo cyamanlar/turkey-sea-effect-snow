@@ -1,4 +1,4 @@
-# Sea-Effect Snow in Türkiye ❄️
+﻿# Sea-Effect Snow in Türkiye ❄️
 
 **Why does it snow so hard in Istanbul sometimes?**
 Cold air blows over the warm Black Sea, picks up moisture, and drops it as snow on land. Scientists call this *sea-effect snow*. This project explains how it works, shows real numbers from published studies, and lets you play with it.
@@ -7,8 +7,8 @@ Cold air blows over the warm Black Sea, picks up moisture, and drops it as snow 
 
 | What | For whom | Link |
 |---|---|---|
-| ⛄ **Snow Day Board** | Kids and curious grown-ups. Move the dials and see if school closes, if the snowman stands, and if a snowball fight works. | [Open the board](https://claude.ai/artifact/6esXcQuDUKYV3TCJLDN9pR) |
-| 🎓 **Sea-Effect Snow Workshop** | Students. Eight short steps, a threshold lab and a quiz. | [Open the workshop](https://claude.ai/artifact/FwUxNmGwEgRMkPsVMthdFT) |
+| ⛄ **Snow Day Board** | Kids and curious grown-ups. Move the dials and see if school closes, if the snowman stands, and if a snowball fight works. | [Open the board](https://cyamanlar.github.io/turkey-sea-effect-snow/snow-day-board.html) |
+| 🎓 **Sea-Effect Snow Workshop** | Students. Eight short steps, a threshold lab and a quiz. | [Open the workshop](https://cyamanlar.github.io/turkey-sea-effect-snow/learning-screen.html) |
 
 You can also open `snow-day-board.html` or `learning-screen.html` straight from this repo in any browser.
 
@@ -43,3 +43,4 @@ For real climate trends you need a free [Copernicus CDS](https://cds.climate.cop
 - The Snow Day Board is a **game**, not a weather forecast. Check the official warnings from MGM (Turkish State Meteorological Service).
 - The Aegean and Mediterranean are covered less well, because the key papers could not be read in full.
 - No published study projects future sea-effect snow for Türkiye, so the climate part shows past trends only.
+
