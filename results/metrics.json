@@ -1,0 +1,37 @@
+{
+  "mode": "SYNTHETIC-DEMO",
+  "n_train": 4500,
+  "n_test": 1500,
+  "event_rate_test": 0.2667,
+  "baseline_rule_textbook_30deg": {
+    "POD": 0.352,
+    "FAR": 0.371,
+    "CSI": 0.292
+  },
+  "baseline_rule_istanbul_60deg": {
+    "POD": 0.445,
+    "FAR": 0.473,
+    "CSI": 0.318
+  },
+  "logistic": {
+    "ROC_AUC": 0.906,
+    "Brier": 0.1044,
+    "POD": 0.662,
+    "FAR": 0.251,
+    "CSI": 0.542
+  },
+  "hist_gbm": {
+    "ROC_AUC": 0.908,
+    "Brier": 0.1029,
+    "POD": 0.688,
+    "FAR": 0.247,
+    "CSI": 0.561
+  },
+  "permutation_importance_auc": {
+    "dt": 0.2608,
+    "wind_kt": 0.0099,
+    "shear_deg": 0.0615,
+    "fetch_km": 0.0723,
+    "ml_km": 0.0225
+  }
+}

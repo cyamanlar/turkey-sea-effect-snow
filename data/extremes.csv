@@ -1,0 +1,28 @@
+quantity,value,source,note
+delta_t_ses_mean_c,17.6,Yavuz et al. 2022 Atmosphere 13:657,mean SST-T850 on SES days 2009-2018
+delta_t_nonses_mean_c,12.2,Yavuz et al. 2022 Atmosphere 13:657,mean SST-T850 on non-SES snow days
+share_ses_dt850_ge_13_pct,94,Yavuz et al. 2022 Atmosphere 13:657,percent of SES values >= 13 C
+delta_t_feb2005_max_c,14,Kindap 2010 (Nat. Hazards),up to
+delta_t_feb2015_c,17-18,"Istanbul WRF PBL study, Theor. Appl. Climatol. 2024",SST-T850
+delta_t_feb2021_c,17.91,Ceylan & Ozdemir 2025 (derived here),9.15 - (-8.76) from reported daily means
+delta_t_jan2012_core_c,25.8,Yavuz et al. 2021 Nat. Hazards 108,vortex core
+fresh_snow_ses_max_ltba_cm,35,Yavuz et al. 2022 Atmosphere 13:657,max daily fresh snow
+fresh_snow_ses_max_ltfj_cm,36,Yavuz et al. 2022 Atmosphere 13:657,max daily fresh snow
+fresh_snow_nonses_max_ltba_cm,7,Yavuz et al. 2022 Atmosphere 13:657,
+fresh_snow_nonses_max_ltfj_cm,13,Yavuz et al. 2022 Atmosphere 13:657,
+snow_inebolu_jan2012_cm,24,Yavuz et al. 2021 Nat. Hazards 108,max in event
+events_total_2009_2018,95,Yavuz et al. 2022 TAC 150:955,"BS 36, SYNOP 24, OSC 23, TRANS 12"
+episodes_ne_n_nw_1971_2006,111/14/4,Baltaci et al. 2021 IJC 41:2017,DJF Istanbul
+fetch_km,400-600,Yavuz et al. 2022 Atmosphere 13:657,western Black Sea
+event_duration_mean_h,15.9,Yavuz et al. 2022 TAC 150:955,western Black Sea 2009-2018
+event_duration_max_h,59,Yavuz et al. 2022 TAC 150:955,synoptic type
+events_in_january,51,Yavuz et al. 2022 TAC 150:955,of 95
+events_in_march,2,Yavuz et al. 2022 TAC 150:955,of 95
+inversion_share_ses_pct,79.5,Yavuz et al. 2022 Atmosphere 13:657,surface to 500 hPa
+extreme_winters_istanbul_21st_century,"4 in 22 years; depth 0.5-1 m",Deniz et al. 2023 IJGW,
+black_sea_sst_trend_c_per_decade,0.52,Oceanology 2021 doi:10.1134/S0001437021060060,1982-2020
+black_sea_region_air_trend_c_per_decade,0.53,Oceanology 2021 (MERRA-2),1980-2020
+turkey_air_trend_28_cities_c_per_decade,0.52,Sevgin & Ozturk 2024 Sci. Rep.,1980-2022; range 0.28-0.69
+turkey_air_trend_era5land_c_per_decade,0.4,Akyurek et al. 2023 Geosciences 13:311,1970-2022
+turkey_snow_depth_max_decline_cm_per_decade,10.23,Akyurek et al. 2023,maximum rate not mean
+turkey_precip_trend_mm_per_decade,-13.6,Akyurek et al. 2023,mean; positive in E Black Sea/Kackar

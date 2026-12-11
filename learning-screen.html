@@ -1,0 +1,196 @@
+<title>Sea-Effect Snow Workshop</title>
+<meta name="claude:search" content="Interactive English learning screen on sea-effect (lake-effect) snow around Türkiye, mainly the western Black Sea and Istanbul. Eight steps with source-based figures of Turkish extremes, a threshold lab comparing textbook and Istanbul-observed limits, a cost-loss warning calculator and a short quiz. Synoptic meteorology study tool.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky step rail on top, one lesson card per step; figures sit inside lessons as full-width plates. */
+:root{
+  --bg:#F0EADF; --surface:#FBF8F1; --fg:#232B3A; --muted:#566074; --line:#D8CDB8;
+  --sea:#2F6B78; --sea-soft:#DCE8E8; --ok:#2E7A4F; --ok-soft:#DDEFE2; --bad:#B4492A; --bad-soft:#F6E0D5;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171C26; --surface:#1F2633; --fg:#EDE6D8; --muted:#A5AEBF; --line:#34405A;
+  --sea:#7CC0CC; --sea-soft:#23383F; --ok:#6FD39A; --ok-soft:#1A3A2A; --bad:#F29B78; --bad-soft:#40241A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171C26; --surface:#1F2633; --fg:#EDE6D8; --muted:#A5AEBF; --line:#34405A;
+  --sea:#7CC0CC; --sea-soft:#23383F; --ok:#6FD39A; --ok-soft:#1A3A2A; --bad:#F29B78; --bad-soft:#40241A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);padding-block:0 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto}
+header{padding-block:1.5rem 1rem}
+h1{font:700 clamp(1.6rem,5vw,2.3rem)/1.15 var(--head);margin:0 0 .4rem;text-wrap:balance}
+h2{font:700 1.35rem/1.25 var(--head);margin:0 0 .6rem;text-wrap:balance}
+h3{font:600 1rem var(--body);margin:1.4rem 0 .4rem}
+p{margin:.5rem 0;max-width:68ch}
+.sub{color:var(--muted);margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:.6rem;border-bottom:1px solid var(--line);display:flex;gap:.4rem;overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 .85rem var(--body);padding:.45rem .8rem;border-radius:999px;cursor:pointer}
+nav button[aria-current="step"]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+nav button.done:not([aria-current]){border-color:var(--ok);color:var(--ok)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+main{padding-block:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.2rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.scroll{overflow-x:auto}
+.src{font-size:.82rem;color:var(--muted)}
+.key{border-left:3px solid var(--sea);padding:.2rem 0 .2rem .8rem;background:var(--sea-soft);border-radius:0 6px 6px 0;margin:1rem 0}
+figure{margin:1.2rem 0;padding:0}
+figure img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.pager{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.2rem}
+.btn{border:1px solid var(--sea);background:var(--sea);color:var(--bg);font:600 .9rem var(--body);padding:.55rem 1rem;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--sea)}
+.btn[disabled]{opacity:.4;cursor:default}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem 1.4rem;margin-top:.8rem}
+.lab label{display:block;font-size:.85rem;color:var(--muted)}
+.lab output{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--sea)}
+select{font:inherit;padding:.4rem .6rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0;align-items:center}
+.checks{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.35rem}
+.checks li{display:flex;gap:.6rem;align-items:baseline;padding:.4rem .7rem;border-radius:6px;font-size:.9rem}
+.checks li.ok{background:var(--ok-soft)} .checks li.no{background:var(--bad-soft)}
+.pill{font:600 .72rem var(--body);letter-spacing:.05em;padding:.1rem .5rem;border-radius:999px;border:1px solid currentColor;flex:0 0 auto}
+.ok .pill{color:var(--ok)} .no .pill{color:var(--bad)}
+.verdict{font:700 1.1rem var(--head);margin:.4rem 0}
+.opt{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.6rem .8rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;font:inherit;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)} .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:.9rem;color:var(--muted);min-height:1.4em}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Sea-Effect Snow Workshop</h1>
+  <p class="sub">Cold air over warm water around Türkiye, in eight steps: from the ingredients to the warning decision. Every number is from a cited Turkish study.</p>
+</header>
+<nav id="rail" aria-label="Steps"></nav>
+<main id="stage"></main>
+<p class="src">Sources: Yavuz et al. 2021 (Natural Hazards), 2022 (Theor. Appl. Climatol.; Atmosphere); Baltaci et al. 2021 (Int. J. Climatol.); Kindap 2010; Ceylan and Özdemir 2025; Deniz et al. 2023; Istanbul WRF study 2024; UCAR MetEd; MGM MeteoUYARI. Full evidence table and flagged gaps: <em>paper/article.md</em>.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const FIG=(n,alt,cap)=>`<figure><img src="figures/${n}.svg" alt="${alt}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
+const steps=[
+{t:"1 · Ingredients",render:()=>`
+<h2>Cold air meets warmer water</h2>
+<p>Sea-effect snow needs cold air over ice-free, comparatively warm water, a convective layer deep enough to build cloud, enough fetch, and a flow organised enough to form bands. The textbook values below come from the Great Lakes. The right column shows what Turkish studies measured.</p>
+<div class="scroll"><table><thead><tr><th>Ingredient</th><th>Textbook guideline</th><th>Observed in Türkiye</th></tr></thead><tbody>
+<tr><td>Sea minus 850 hPa temperature</td><td class="num">≳ 13 °C</td><td class="num">94 % of Istanbul sea-effect days ≥ 13 °C; mean 17.6 °C vs 12.2 °C on other snow days</td></tr>
+<tr><td>Direction change, surface to 850 hPa</td><td class="num">&lt; 30°</td><td class="num">≤ 60° in 71 % of sea-effect vs 52 % of other snow events</td></tr>
+<tr><td>Fetch</td><td class="num">≳ 160 km</td><td class="num">about 400–600 km (western Black Sea)</td></tr>
+<tr><td>Mixed layer</td><td class="num">≳ 1 km</td><td>inversion present in 79.5 % of events</td></tr></tbody></table></div>
+<p class="src">Textbook: UCAR MetEd. Observed: Yavuz et al. 2022 (Atmosphere 13, 657), Istanbul airports 2009–2018.</p>
+${FIG("fig1_temperature_gap","Horizontal paper strips showing sea minus 850 hPa temperature: 12.2 degrees on non-sea-effect days, 17.6 on sea-effect days, up to 14 in 2005, 17 to 18 in 2015, about 17.9 in 2021 and 25.8 at the 2012 vortex core.","Sea-surface minus 850 hPa temperature in Turkish cases. Studies use different levels and definitions, so strips are context, not a ranking.")}
+<div class="key"><strong>Take-away.</strong> The thermal criterion holds up. The 30° direction-change limit is too strict for Istanbul, where the discriminating limit used by Yavuz et al. is 60°.</div>`},
+{t:"2 · Formation",render:()=>`
+<h2>What happens in the boundary layer</h2>
+<ol>
+<li><strong>Air-mass transformation.</strong> Cold air gains heat and moisture. Heat fluxes were 25–37 % higher in sea-effect events than on other snow days. The Feb 2015 WRF run gives latent heat flux of about 175–250 W m⁻² near the Bosphorus.</li>
+<li><strong>Capped convection.</strong> Inversions between the surface and 500 hPa occurred in 79.5 % of sea-effect events. In the Jan 2012 vortex they reached about 700 hPa in every radiosonde.</li>
+<li><strong>Organisation.</strong> Small direction change and moderate wind favour bands. Larger shear gives cellular or front-enhanced snow, as in Feb 2021.</li>
+<li><strong>Synoptic trigger.</strong> Feb 2005: a high over western Russia and a low over central-southern Türkiye. Feb 2015: an Arctic cold front moving south near 30°E. Jan 2012: a low-pressure centre over the western Black Sea.</li>
+<li><strong>Landfall.</strong> Coastal convergence and orography release the snow on the lee coast.</li></ol>
+${FIG("fig2_cross_section","Schematic cross-section: cold north-easterly air crosses warmer sea under an inversion cap, heat and moisture rise from the sea, and a cloud band drops snow on the coast. A note panel lists measured values from Turkish studies.","Schematic cross-section, not to scale. Annotations quote the cited Turkish studies.")}`},
+{t:"3 · Extremes",render:()=>`
+<h2>Documented extremes in Türkiye</h2>
+<div class="scroll"><table><thead><tr><th>Event</th><th>Published numbers</th></tr></thead><tbody>
+<tr><td>Feb 2005, Istanbul</td><td>Surface wind up to 19 m/s; ΔT up to 14 °C; fetch about 600 km (Kindap 2010)</td></tr>
+<tr><td>30–31 Jan 2012, western Black Sea</td><td>24 cm at İnebolu; ΔT 25.8 °C at the vortex core; 102 flights cancelled by one carrier (Yavuz et al. 2021)</td></tr>
+<tr><td>17–18 Feb 2015, Istanbul</td><td>ΔT 17–18 °C; fetch about 600 km; visibility about 100 m (Istanbul WRF study 2024)</td></tr>
+<tr><td>13–15 Feb 2021, Istanbul Airport</td><td>SST 9.15 °C, T850 −8.76 °C, shear at least 60° (Ceylan and Özdemir 2025)</td></tr>
+<tr><td>2009–2018, Istanbul airports</td><td>Maximum daily fresh snow 35 cm (LTBA) and 36 cm (LTFJ) on sea-effect days; 7 and 13 cm otherwise (Yavuz et al. 2022)</td></tr>
+<tr><td>21st century, Istanbul</td><td>Four extreme winters in 22 years; depth 0.5–1 m (Deniz et al. 2023)</td></tr></tbody></table></div>
+${FIG("fig3_map_of_extremes","Schematic outline of Türkiye with north-easterly flow over the Black Sea. Marked points: İnebolu with 24 centimetres in January 2012 and the Istanbul airports with 35 to 36 centimetres of fresh snow in a day. A panel lists Istanbul events of 2005, 2015 and 2021.","Schematic outline, not survey-grade. Marked points are cases with published numbers.")}
+${FIG("fig5_snow_stacks","Stacks of paper sheets drawn to scale at four pixels per centimetre: 35 and 36 centimetres at the Istanbul airports on sea-effect days, 7 and 13 on other snow days, 24 at İnebolu in 2012, with a dashed band marking 0.5 to 1 metre snow depth in Istanbul's extreme winters.","One sheet is one centimetre. Daily fresh snowfall and snow depth are different measures, so compare shapes, not totals.")}`},
+{t:"4 · Events",render:()=>`
+<h2>How often, and from which direction</h2>
+<p>For 2009–2018, Yavuz et al. catalogue <strong>95</strong> sea-effect snow events over the western Black Sea: 36 Black Sea type, 24 synoptic, 23 over-sea convergence and 12 transition. The mean duration is 15.9 h (longest 59 h). January holds 51 events and March only 2. No annual trend was found. For winters 1971–2006, Baltaci et al. count 111 north-easterly, 14 northerly and 4 north-westerly snowfall episodes at Istanbul.</p>
+${FIG("fig4_event_catalogue","Ninety-five paper tiles coloured by event type: 36 Black Sea, 24 synoptic, 23 over-sea convergence, 12 transition. Below, three bars show 111 north-easterly, 14 northerly and 4 north-westerly snowfall episodes.","Event types, 2009–2018, and wind sectors, 1971–2006.")}
+<div class="key"><strong>Context.</strong> Deniz et al. (2023) link four extreme winters in 22 years of the 21st century mainly to the positive trend in SST anomalies. That agrees with the heat-flux sensitivity above but does not by itself prove attribution.</div>
+<p class="src">Evidence on the Aegean and the Turkish Mediterranean coast was too thin to support numbers here, so they are not quantified in this workshop.</p>`},
+{t:"5 · Lab",render:()=>`
+<h2>Threshold lab</h2>
+<p>Move the sliders and see which conditions pass. Switch between the textbook limit and the Istanbul-informed limit for direction change. Presets are approximate: only the values named in the notes come from the papers.</p>
+<div class="presets">
+<label for="ts" class="src">Direction-change limit</label>
+<select id="ts"><option value="30">Textbook, 30°</option><option value="60">Istanbul-informed, 60°</option></select>
+<button class="btn ghost" data-p="2015">Feb 2015</button>
+<button class="btn ghost" data-p="2012">Jan 2012</button>
+<button class="btn ghost" data-p="2021">Feb 2021</button>
+<button class="btn ghost" data-p="weak">Weak case</button></div>
+<div class="lab" id="lab"></div>
+<div class="verdict" id="verdict"></div>
+<ul class="checks" id="checks"></ul>
+<p class="src">From the papers: Feb 2015 ΔT 17–18 °C and shear 0–30°; Jan 2012 ΔT 25.8 °C and shear mostly 0–50°; Feb 2021 SST 9.15 °C, T850 −8.76 °C, shear at least 60°. Wind speed, fetch and mixed-layer depth in the presets are assumptions. The rule is a threshold sketch, not a probability.</p>`,after:initLab},
+{t:"6 · Forecast",render:()=>`
+<h2>What models do and where they fail</h2>
+<ul>
+<li>Textbook guidance says models capture the synoptic pattern but cannot resolve narrow bands well beyond about 2–4 days (UCAR MetEd).</li>
+<li>In the Feb 2015 WRF experiments, the modelled band was displaced west and reflectivity overestimated (44–50 dBZ modelled vs 28–37 dBZ observed). Local-closure PBL schemes, notably MYNN, gave the best snow depth.</li>
+<li>Yavuz et al. propose a 12-item operational algorithm, validated on only three events (scores 11/12 and 12/12). That is too few to estimate skill.</li></ul>
+<h3>Machine-learning layer</h3>
+<p>The repository trains logistic regression and gradient boosting on physical ingredients (ΔT, wind, direction change, fetch, mixed-layer depth) and compares them with two rule baselines: textbook (30°) and Istanbul-informed (60°). Validation is time-ordered; scores are ROC-AUC, Brier score, POD, FAR and CSI.</p>
+<div class="key"><strong>Limitation.</strong> The current results use synthetic data generated from the ingredients. They validate the code, not real skill. Real evaluation needs ERA5 inputs and an event catalogue such as the 95 events of Yavuz et al.</div>`},
+{t:"7 · Warning",render:()=>`
+<h2>From probability to a warning colour</h2>
+<p>MGM issues MeteoUYARI warnings based on the European MeteoAlarm colours: green (none), yellow (potentially hazardous), orange (hazardous, damage likely), red (very hazardous). Levels depend on severity, frequency, area and duration. MGM notes that 10 cm of snow can be minor in Erzurum and serious in Istanbul.</p>
+<div class="key">Risk = P(hazard) × exposure × vulnerability</div>
+<h3>Cost–loss rule</h3>
+<p>If protective action costs C and the avoided loss is L, act when the forecast probability P is above C/L.</p>
+<div class="lab">
+<div><label for="ic">Cost of action C <output id="oc"></output></label><input id="ic" type="range" min="1" max="50" value="10"></div>
+<div><label for="il">Loss if unprepared L <output id="ol"></output></label><input id="il" type="range" min="10" max="500" value="100"></div>
+<div><label for="ip">Forecast probability P <output id="op"></output></label><input id="ip" type="range" min="0" max="100" value="25"></div></div>
+<div class="verdict" id="cl"></div>
+<p class="src">C and L share a unit. Values are examples. The 2012 event cancelled 102 flights; the 2015 event cut visibility to about 100 m.</p>`,after:initCL},
+{t:"8 · Quiz",render:()=>`<h2>Short quiz</h2><div id="quiz"></div>`,after:initQuiz}
+];
+let cur=0;const seen=new Set();
+function rail(){const r=$('#rail');r.innerHTML='';steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.t;
+ if(i===cur)b.setAttribute('aria-current','step');if(seen.has(i))b.className='done';b.onclick=()=>go(i);r.appendChild(b)})}
+function go(i){cur=i;seen.add(i);try{history.replaceState(null,'','#step-'+(i+1))}catch(e){}
+ const s=steps[i];$('#stage').innerHTML=`<section class="card">${s.render()}<div class="pager">
+ <button class="btn ghost" ${i===0?'disabled':''} id="pv">Previous</button>
+ <button class="btn" ${i===steps.length-1?'disabled':''} id="nx">Next</button></div></section>`;
+ $('#pv').onclick=()=>go(i-1);$('#nx').onclick=()=>go(i+1);if(s.after)s.after();rail();window.scrollTo(0,0);
+ const a=document.querySelector('[aria-current]');if(a&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'})}
+const F=[['sst','Sea-surface temperature (°C)',0,25,0.1],['t850','T850 (°C)',-30,10,0.1],['wind','Low-level wind (kt)',0,45,1],['shear','Direction change (°)',0,120,1],['fetch','Fetch (km)',0,900,10],['ml','Mixed layer (km)',0.2,4,0.1]];
+const P={2015:{sst:8,t850:-9.5,wind:22,shear:15,fetch:600,ml:1.5},2012:{sst:9,t850:-16.8,wind:18,shear:25,fetch:300,ml:2},2021:{sst:9.15,t850:-8.76,wind:20,shear:60,fetch:500,ml:1.5},weak:{sst:12,t850:2,wind:6,shear:70,fetch:60,ml:0.6}};
+function initLab(){const lab=$('#lab');lab.innerHTML=F.map(f=>`<div><label for="f_${f[0]}">${f[1]} <output id="o_${f[0]}"></output></label>
+ <input id="f_${f[0]}" type="range" min="${f[2]}" max="${f[3]}" step="${f[4]}"></div>`).join('');
+ const set=p=>{F.forEach(f=>$('#f_'+f[0]).value=p[f[0]]);calc()};
+ F.forEach(f=>$('#f_'+f[0]).oninput=calc);$('#ts').onchange=calc;
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>set(P[b.dataset.p]));set(P[2015])}
+function calc(){const v={};F.forEach(f=>{v[f[0]]=+$('#f_'+f[0]).value;$('#o_'+f[0]).textContent=v[f[0]]});
+ const lim=+$('#ts').value,dt=v.sst-v.t850;
+ const c=[[`Sea minus 850 hPa = ${dt.toFixed(1)} °C (at least 13)`,dt>=13],[`Fetch ${v.fetch} km (at least 160)`,v.fetch>=160],
+ [`Wind ${v.wind} kt (10 to 25)`,v.wind>=10&&v.wind<=25],[`Direction change ${v.shear}° (at most ${lim})`,v.shear<=lim],[`Mixed layer ${v.ml} km (at least 1)`,v.ml>=1]];
+ const n=c.filter(x=>x[1]).length;
+ $('#verdict').textContent=n===5?'All conditions pass: banded snow is plausible':n>=3?`${n} of 5 pass: limited or scattered snow`:`${n} of 5 pass: significant sea-effect snow is unlikely`;
+ $('#checks').innerHTML=c.map(x=>`<li class="${x[1]?'ok':'no'}"><span class="pill">${x[1]?'PASS':'FAIL'}</span><span>${x[0]}</span></li>`).join('')}
+function initCL(){const u=()=>{const C=+$('#ic').value,L=+$('#il').value,P=+$('#ip').value;
+ $('#oc').textContent=C;$('#ol').textContent=L;$('#op').textContent=P+' %';const th=C/L*100;
+ $('#cl').textContent=`Threshold C/L = ${th.toFixed(1)} %. `+(P>th?'Probability is above it: take protective action.':'Probability is below it: keep monitoring.')};
+ ['ic','il','ip'].forEach(i=>$('#'+i).oninput=u);u()}
+const Q=[
+['Which sea-minus-850 hPa temperature difference did 94 % of Istanbul sea-effect days reach?',['At least 3 °C','At least 13 °C','At least 30 °C'],1,'Yavuz et al. (2022) report 94 % of sea-effect days at 13 °C or more.'],
+['The textbook limit on wind-direction change is 30°. What limit do Yavuz et al. use for Istanbul?',['10°','60°','120°'],1,'They use 60° and find it in 71 % of sea-effect events vs 52 % of other snow events.'],
+['What was the value of sea-minus-850 hPa temperature at the core of the January 2012 vortex?',['9.8 °C','17.6 °C','25.8 °C'],2,'Yavuz et al. (2021): 25.8 °C. The Istanbul sea-effect mean is 17.6 °C.'],
+['Why does the same snowfall trigger different warning colours in Erzurum and Istanbul?',['Instruments differ','Vulnerability and exposure differ','Fetch differs'],1,'MGM notes 10 cm can be minor in Erzurum and serious in Istanbul.'],
+['Why are the machine-learning scores in the repository not evidence of real skill?',['Python is slow','The data are synthetic','The code is short'],1,'The demo data are generated from the ingredients; real evaluation needs ERA5 and an event catalogue.']];
+function initQuiz(){let i=0,score=0;const box=$('#quiz');const show=()=>{if(i>=Q.length){box.innerHTML=`<div class="verdict">Score: ${score} of ${Q.length}</div><button class="btn" id="rs">Start again</button>`;$('#rs').onclick=()=>{i=0;score=0;show()};return}
+ const q=Q[i];box.innerHTML=`<p class="src">Question ${i+1} of ${Q.length}</p><p><strong>${q[0]}</strong></p>`+q[1].map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')+'<p class="fb" id="fb"></p>';
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+  box.querySelectorAll('.opt')[q[2]].classList.add('right');if(k!==q[2])b.classList.add('wrong');else score++;
+  $('#fb').textContent=q[3];const n=document.createElement('button');n.className='btn';n.textContent=i===Q.length-1?'See result':'Next question';n.onclick=()=>{i++;show()};box.appendChild(n)})};show()}
+const m=/^#step-(\d)$/.exec(location.hash);go(m&&+m[1]>=1&&+m[1]<=steps.length?+m[1]-1:0);
+addEventListener('hashchange',()=>{const m=/^#step-(\d)$/.exec(location.hash);if(m&&+m[1]-1!==cur&&+m[1]<=steps.length)go(+m[1]-1)});
+</script>

@@ -1,0 +1,376 @@
+<title>Snow Day Board</title>
+<meta name="claude:search" content="Festive New Year snow-day dashboard for kids, in Turkish and English. Turn five dials (air, sea, fetch, wind, ground) and watch the chance of a snow day, a snowman, a snowball fight, sledding and cocoa meters change. Cut-paper collage look, with real Istanbul and Black Sea snow records on cards. A game, not a forecast.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: night-sky header with dials, then a 3x2 matrix of cut-paper tiles, then record-day cards. Single festive look. */
+:root{
+  color-scheme:dark;
+  --bg:#8C1D2C; --bg2:#A3283A; --paper:#F7EBD7; --paper-ice:#F6D6CE; --paper-gold:#F8DE8E;
+  --ink:#1D2433; --ink-soft:#4A5367; --berry:#B5282F; --gold:#F2B632; --muted:#F2CFC8;
+  --head:'Fredoka','Trebuchet MS',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--paper);font:16px/1.55 var(--body);padding-block:0 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative;overflow-x:hidden}
+.grain{position:fixed;inset:0;pointer-events:none;filter:url(#grain);z-index:50;opacity:.9}
+.flakes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flakes svg{position:absolute;top:-24px;opacity:.55;animation:fall linear infinite;fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.flakes svg{animation:none;top:calc(var(--y)*1%)}}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+header{padding-block:1.6rem 1rem;display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+h1{font:700 clamp(2rem,7vw,3.4rem)/1.05 var(--head);margin:0;color:var(--paper);text-wrap:balance}
+h1 span{color:var(--gold)}
+.sub{margin:.5rem 0 0;max-width:56ch;color:var(--muted)}
+.lang{display:flex;gap:.3rem}
+.lang button{font:600 .85rem var(--body);padding:.4rem .8rem;border-radius:999px;border:2px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tile,.dial{position:relative;isolation:isolate;color:var(--ink);padding:1.1rem 1.2rem}
+.tile::before,.dial::before{content:"";position:absolute;inset:0;background:var(--paper);filter:url(#cut);z-index:-1}
+.tile.ice::before{background:var(--paper-ice)} .tile.gold::before{background:var(--paper-gold)}
+.dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1.1rem;margin-block:1rem 1.4rem;align-items:start}
+.dial label{display:block;font:600 .95rem/1.25 var(--head);margin-bottom:.35rem}
+.dial output{display:block;font:700 1.6rem var(--head);color:var(--berry);font-variant-numeric:tabular-nums}
+.dial small{color:var(--ink-soft);display:block;font-size:.78rem;line-height:1.3;margin-top:.2rem}
+input[type=range]{width:100%;accent-color:var(--berry);height:28px}
+.seg{display:flex;gap:.4rem;margin-top:.3rem}
+.seg button{flex:1;font:600 .9rem var(--head);padding:.55rem .4rem;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--berry);border-color:var(--berry);color:var(--paper)}
+.matrix,.matrix2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.3rem;grid-auto-flow:dense}
+.matrix .tile:nth-child(3){grid-row:span 2}
+.tile h2{font:700 1.25rem/1.15 var(--head);margin:0 0 .5rem}
+.big{font:700 2.6rem/1 var(--head);font-variant-numeric:tabular-nums;color:var(--berry)}
+.say{margin:.5rem 0 0;font-size:.95rem}
+.bar{height:16px;border:2px solid var(--ink);border-radius:9px;background:rgba(29,36,51,.08);overflow:hidden;margin-top:.6rem;position:relative}
+.bar b{display:block;height:100%;background:var(--berry);transition:width .35s}
+.bar.mark::after{content:"";position:absolute;top:-3px;bottom:-3px;width:4px;background:var(--gold);outline:1px solid var(--ink);left:var(--m)}
+.snowman{display:block;width:100%;max-width:230px;height:auto;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;margin-top:.8rem}
+.card h3{font:700 1.1rem/1.2 var(--head);margin:0 0 .3rem}
+.card p{margin:.3rem 0;font-size:.92rem}
+.chip{display:inline-block;font:600 .75rem var(--body);letter-spacing:.04em;padding:.15rem .6rem;border-radius:999px;background:var(--ink);color:var(--paper);margin-top:.2rem}
+.try{margin-top:.6rem;font:600 .9rem var(--head);padding:.5rem 1rem;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+h2.sec{font:700 1.6rem var(--head);margin:2rem 0 .2rem;color:var(--gold)}
+.how{margin-top:1.4rem}
+.foot{margin-top:2rem;color:var(--muted);font-size:.85rem;max-width:80ch}
+
+.tile::before{border-radius:24px} .dial::before{border-radius:20px}
+.tile::after,.dial::after{content:"";position:absolute;inset:7px;border:2px dashed rgba(181,40,47,.38);border-radius:18px;pointer-events:none}
+.tile h2{padding-right:80px}
+.ico{position:absolute;top:8px;right:12px;width:72px;height:72px;pointer-events:none}
+.deco{position:absolute;pointer-events:none;fill:none;stroke:var(--berry);stroke-width:1.7;stroke-linecap:round;opacity:.3;z-index:-1}
+.bar{border-radius:12px;height:18px}
+.bar b{border-radius:10px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px)}
+.seg button{border-radius:14px}
+.try{border-radius:14px}
+.chip{border-radius:999px}
+.mlrow{display:grid;grid-template-columns:70px 1fr;gap:.5rem;align-items:center;margin-top:.5rem}
+.mlrow span{font:600 .82rem var(--head)}
+.mlrow .bar{margin-top:0}
+.fine{font-size:.78rem;line-height:1.4;color:var(--ink-soft);margin:.6rem 0 0}
+.drow{display:grid;grid-template-columns:minmax(84px,36%) 1fr auto;gap:.5rem;align-items:center;margin-top:.5rem}
+.drow .dl{font:600 .8rem/1.2 var(--body)} .drow .dv{font:700 .95rem var(--head);font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.drow .bar{margin-top:0}
+details.tile summary{cursor:pointer;font:700 1.1rem var(--head);padding-right:2rem}
+details.tile table,details.tile th,details.tile td{color:var(--ink)}
+details.tile table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:.6rem}
+details.tile th,details.tile td{text-align:left;padding:.35rem .5rem;border-bottom:1px dashed rgba(29,36,51,.3);vertical-align:top}
+details.tile th{font:700 .75rem var(--body);letter-spacing:.05em;text-transform:uppercase}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<filter id="cut" x="-4%" y="-4%" width="108%" height="108%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="6" result="d"/>
+  <feDropShadow in="d" dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.38"/>
+</filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0.07 0"/>
+</filter>
+<filter id="cutS" x="-8%" y="-8%" width="116%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/>
+  <feDropShadow in="d" dx="1" dy="2" stdDeviation="1.2" flood-color="#000" flood-opacity="0.3"/>
+</filter>
+<symbol id="flake" viewBox="-10 -10 20 20" overflow="visible"><g>
+<g><line x1="0" y1="0" x2="0" y2="-9"/><line x1="0" y1="-5.5" x2="-3" y2="-8"/><line x1="0" y1="-5.5" x2="3" y2="-8"/></g>
+<g transform="rotate(60)"><line x1="0" y1="0" x2="0" y2="-9"/><line x1="0" y1="-5.5" x2="-3" y2="-8"/><line x1="0" y1="-5.5" x2="3" y2="-8"/></g>
+<g transform="rotate(120)"><line x1="0" y1="0" x2="0" y2="-9"/><line x1="0" y1="-5.5" x2="-3" y2="-8"/><line x1="0" y1="-5.5" x2="3" y2="-8"/></g>
+<g transform="rotate(180)"><line x1="0" y1="0" x2="0" y2="-9"/><line x1="0" y1="-5.5" x2="-3" y2="-8"/><line x1="0" y1="-5.5" x2="3" y2="-8"/></g>
+<g transform="rotate(240)"><line x1="0" y1="0" x2="0" y2="-9"/><line x1="0" y1="-5.5" x2="-3" y2="-8"/><line x1="0" y1="-5.5" x2="3" y2="-8"/></g>
+<g transform="rotate(300)"><line x1="0" y1="0" x2="0" y2="-9"/><line x1="0" y1="-5.5" x2="-3" y2="-8"/><line x1="0" y1="-5.5" x2="3" y2="-8"/></g>
+</g></symbol>
+</defs></svg>
+<div class="grain"></div>
+<div class="flakes" id="flakes" aria-hidden="true"></div>
+
+<div class="wrap">
+<header>
+  <div>
+    <h1 data-i="title">Snow Day <span>Board</span></h1>
+    <p class="sub" data-i="sub"></p>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="l_en" aria-pressed="true">English</button><button id="l_tr" aria-pressed="false">Türkçe</button>
+  </div>
+</header>
+
+<section class="tile ice how"><h2 data-i="howh" style="font:700 1.2rem var(--head);margin:0 0 .4rem"></h2><p data-i="how" style="margin:0"></p></section>
+
+<h2 class="sec" data-i="dialsh"></h2>
+<div class="dials">
+  <div class="dial"><label for="air" data-i="air"></label><output id="o_air"></output><input id="air" type="range" min="-20" max="5" step="0.5" value="-9"><small data-i="airs"></small></div>
+  <div class="dial"><label for="sea" data-i="sea"></label><output id="o_sea"></output><input id="sea" type="range" min="0" max="20" step="0.5" value="9"><small data-i="seas"></small></div>
+  <div class="dial"><label for="fetch" data-i="fetch"></label><output id="o_fetch"></output><input id="fetch" type="range" min="0" max="600" step="10" value="450"><small data-i="fetchs"></small></div>
+  <div class="dial"><label id="wl" data-i="wind"></label><div class="seg" role="group" aria-labelledby="wl"><button id="w_sea" aria-pressed="true" data-i="fromsea"></button><button id="w_land" aria-pressed="false" data-i="fromland"></button></div><small data-i="winds"></small></div>
+  <div class="dial"><label for="ground" data-i="ground"></label><output id="o_ground"></output><input id="ground" type="range" min="-8" max="4" step="0.5" value="-2"><small data-i="grounds"></small></div>
+</div>
+
+<h2 class="sec" data-i="boardh"></h2>
+<div class="matrix">
+  <section class="tile gold"><h2 data-i="t_cloud"></h2><div class="big" id="gap"></div><div class="bar mark" id="gapbar" style="--m:46.4%"><b></b></div><p class="say" id="gapsay"></p></section>
+  <section class="tile"><h2 data-i="t_day"></h2><div class="big" id="dayp"></div><div class="bar"><b id="daybar"></b></div><p class="say" id="daysay"></p></section>
+  <section class="tile ice"><h2 data-i="t_man"></h2><svg id="man" class="snowman" viewBox="0 0 200 230" role="img" aria-label=""></svg><p class="say" id="mansay"></p></section>
+  <section class="tile"><h2 data-i="t_ball"></h2><div class="big" id="ballp"></div><div class="bar"><b id="ballbar"></b></div><p class="say" id="ballsay"></p></section>
+  <section class="tile gold"><h2 data-i="t_sled"></h2><div class="big" id="sledp"></div><div class="bar"><b id="sledbar"></b></div><p class="say" id="sledsay"></p></section>
+  <section class="tile ice"><h2 data-i="t_cocoa"></h2><div class="big" id="cocoa"></div><div class="bar"><b id="cocoabar"></b></div><p class="say" id="cocoasay"></p></section>
+  <section class="tile"><h2 data-i="t_ml"></h2><div class="big" id="mlp"></div>
+    <div class="mlrow"><span data-i="ml_helper"></span><div class="bar"><b id="mlbar"></b></div></div>
+    <div class="mlrow"><span data-i="ml_rule"></span><div class="bar"><b id="rulebar" style="background-color:var(--gold)"></b></div></div>
+    <p class="say" id="mlsay"></p><p class="fine" id="mlnote"></p></section>
+</div>
+
+<h2 class="sec" data-i="famh"></h2>
+<div class="cards">
+  <section class="tile card"><h3 data-i="c1h"></h3><p data-i="c1"></p><span class="chip" data-i="c1c"></span><br><button class="try" data-p="2012" data-i="try"></button></section>
+  <section class="tile ice card"><h3 data-i="c2h"></h3><p data-i="c2"></p><span class="chip" data-i="c2c"></span><br><button class="try" data-p="2015" data-i="try"></button></section>
+  <section class="tile gold card"><h3 data-i="c3h"></h3><p data-i="c3"></p><span class="chip" data-i="c3c"></span><br><button class="try" data-p="2021" data-i="try"></button></section>
+</div>
+<h2 class="sec" data-i="datah"></h2>
+<p class="foot" style="margin-top:.3rem" data-i="datap"></p>
+<div class="matrix2" id="datacharts" style="margin-top:1rem"></div>
+<details class="tile ice" id="dtable" style="margin-top:1.3rem"><summary data-i="dtsum"></summary><div style="overflow-x:auto"><table id="dt"></table></div></details>
+<h2 class="sec" data-i="clh"></h2>
+<p class="foot" style="margin-top:.3rem" data-i="clp"></p>
+<div class="matrix2" id="climcharts" style="margin-top:1rem"></div>
+<section class="tile gold" id="whatif" style="margin-top:1.3rem">
+<h2 data-i="wih"></h2><p data-i="wip"></p>
+<div style="margin:.6rem 0"><label for="dec" data-i="wil" style="display:block;font:600 .95rem var(--head)"></label><output id="o_dec" style="display:block;font:700 1.6rem var(--head);color:var(--berry)"></output><input type="range" id="dec" min="0" max="5" step="0.5" value="2"></div>
+<div id="wiout"></div><p class="fine" data-i="winote"></p></section>
+<section class="tile ice" style="margin-top:1.3rem"><h2 data-i="gaph"></h2><p data-i="gapp"></p></section>
+<p class="foot" data-i="foot"></p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const TX={
+tr:{
+title:"Kar Tatili <span>Panosu</span>",
+sub:"Soğuk hava ile sıcak deniz bir araya gelince kar bulutu doğar. Düğmeleri çevir, yılbaşı haftanda kar olur mu bak!",
+howh:"Kar nasıl yapılır?",
+how:"Sıcak çorbanın üstüne soğuk bir kaşık tutarsan buhar bulut olur. Burada çorba deniz, kaşık da soğuk hava. Denizle gökyüzündeki hava arasındaki fark yaklaşık 13 dereceyi geçerse kıyıya kar yağabilir.",
+dialsh:"Düğmeleri çevir", boardh:"Bugünün pano durumu",
+air:"Gökyüzündeki hava ne kadar soğuk?", airs:"Yaklaşık 1,5 km yukarıda (bulutların olduğu yer)",
+sea:"Deniz kaç derece?", seas:"Karadeniz kışın genelde 8-10 °C",
+fetch:"Rüzgâr denizin üstünde kaç km yol yapıyor?", fetchs:"Ne kadar uzun yol, o kadar çok bulut",
+wind:"Rüzgâr nereden esiyor?", fromsea:"Denizden", fromland:"Karadan", winds:"Kar bulutlarını kıyıya deniz rüzgârı getirir",
+ground:"Yerde hava kaç derece?", grounds:"Sıfırın üstünde kar erir",
+t_cloud:"Bulut fabrikası", t_day:"Kar tatili ihtimali", t_man:"Kardan adam", t_ball:"Kartopu savaşı", t_sled:"Kızak", t_cocoa:"Sıcak çikolata",
+gapsay:(g)=>g>=13?`Fark ${g.toFixed(1)} derece. Fabrika çalışıyor!`:`Fark ${g.toFixed(1)} derece. Kırmızı çizgiye (13) ulaşamadı.`,
+snowcm:(c)=>`Beklenen kar: yaklaşık ${c} cm`,
+d_lo:"Çantanı hazırla, okul var gibi.", d_mid:"Belki! Haberleri takip et.", d_hi:"Pijama partisi zamanı!",
+man_none:"Kar çok az, kardan adam yapılmaz. Biraz bekle!", man_ok:(h)=>`Kardan adamın yaklaşık ${h} cm boyunda.`, man_alt:"Duruma göre boyu değişen kardan adam",
+b_none:"Yerde kar yok, top yapamazsın.", b_pow:"Kar toz gibi, birbirine yapışmaz. Top olmuyor!", b_wet:"Kar sulu, ellerin ıslanır. Top dağılır.", b_good:"Tam kartopu karı! Hedef al, at!",
+s_none:"Kızak için kar yetmiyor.", s_ok:"Kızak süper kayar!", s_slush:"Kar sulu, kızak takılıyor.",
+c_say:(n)=>`${n} bardak sıcak çikolata iyi gider.`,
+t_ml:"Öğrenen yardımcı (ML)", ml_helper:"Yardımcı", ml_rule:"Kurallar", ml_wait:"Hayalî kar günlerinden öğreniyor...",
+ml_agree:"Yardımcı ve kurallar aynı fikirde.", ml_diff:(d)=>`Yardımcı, kurallardan ${Math.abs(d)} puan ${d>0?'daha emin':'daha az emin'}.`,
+ml_note:(n,b)=>`Küçük bir yapay sinir ağı, kurallar ve biraz şansla üretilen ${n} hayalî kar gününden öğrendi. Görmediği 500 hayalî günde hata puanı (Brier) ${b}. Bu, ML'in nasıl çalıştığını gösterir; gerçek tahmin becerisi değildir.`,
+datah:"Gerçek veriler", datap:"Buradaki her sayı yayınlanmış bir Türkiye çalışmasından geliyor; kaynaklar her grafiğin altında. Soluk çubuk, bildirilen ortalamalardan burada hesaplandı.", dtsum:"Veri tablosunu aç", dth1:"Ne", dth2:"Değer", dth3:"Kaynak",
+clh:"İklim trendi", clp:"Deniz ve hava onlarca yıldır ısınıyor. Bu, gelecekteki kar için bir tahmin değil; sadece geçmişte ölçülen eğilim. Sayılar yayınlanmış çalışmalardan.",
+c_t1:"Her 10 yılda ısınma, °C", c_t2:"Kar ve yağış: 10 yılda değişim", c_n1:"Karadeniz: 1982-2020 (deniz), 1980-2020 (hava). Türkiye: 1980-2022, 28 şehir; ERA5-Land: 1970-2022.", c_n2:"Türkiye, 1970-2022, ERA5-Land. Kar derinliği için verilen en büyük düşüş; ortalama değil.",
+c_sea:"Karadeniz yüzeyi", c_bsair:"Karadeniz bölgesi havası", c_tr28:"Türkiye havası (28 şehir)", c_era:"Türkiye havası (ERA5-Land)", c_sd:"Kar derinliği, en çok düşen yer (cm)", c_pr:"Yıllık yağış, ortalama (mm)",
+wih:"10 yıl ileri sarsak?", wip:"Panodaki ayarlara ölçülen ısınma hızlarını ekler. Tahmin değil, sadece 'ya hep böyle devam etseydi' oyunu.", wil:"Kaç onyıl ileri?",
+wi_sea:"Deniz", wi_air:"Hava", wi_gap:"Fark", wi_snow:"Kar", wi_same:"Deniz ve hava neredeyse aynı hızda ısınıyor, fark değişmiyor. Ama zemin ısınınca kar yerine yağmur ve çamur riski artıyor.",
+winote:"Zemin için 0,4 °C/onyıl (ERA5-Land) kullanıldı. Gerçek gelecek bundan farklı olabilir; Türkiye için bu konuda yayınlanmış bir deniz etkili kar projeksiyonu bulamadık.",
+gaph:"Neden bu kadar basit değil?", gapp:"Daha sıcak deniz, farkı ve nemi artırabilir. Ama daha sıcak hava kar yerine yağmur getirir. 500 m'nin altında kar süresi zaten azalıyor ve bu kar-yağmur kayması olarak yorumlanıyor; 2000 m'nin üstünde belirgin bir eğilim yok. Türkiye'deki sonuç henüz yayınlanmış bir çalışmayla gösterilmedi.",
+famh:"Ünlü kar günleri (gerçek rakamlar)",
+c1h:"Ocak 2012 · İnebolu", c1:"24 cm kar yağdı. Havaalanında bir şirket 102 uçuşu iptal etti.", c1c:"Sıcaklık farkı: 25,8 °C",
+c2h:"Şubat 2015 · İstanbul", c2:"Kar o kadar yoğundu ki görüş yaklaşık 100 metreye düştü. Bu, yaklaşık bir futbol sahası boyu.", c2c:"Sıcaklık farkı: 17-18 °C",
+c3h:"2009-2018 · İstanbul havalimanları", c3:"Tek günde en çok 35-36 cm kar. Üst üste 1,6 futbol topu kadar!", c3c:"Ortalama fark: 17,6 °C",
+try:"Panoda dene",
+foot:"Bu bir oyun: kurallar basitleştirildi, gerçek bir hava tahmini değildir. Okulların kapanmasına yetkililer karar verir; gerçek tahmin için MGM'ye bak. Gerçek rakamlar: Yavuz ve ark. 2021 ve 2022; İstanbul WRF çalışması 2024. Kartlardaki dışında kalan değerler (rüzgâr hızı, yer sıcaklığı) tahmindir."
+},
+en:{
+title:"Snow Day <span>Board</span>",
+sub:"When cold air meets a warm sea, snow clouds are born. Turn the dials and see if your holiday week gets snow!",
+howh:"How is snow made?",
+how:"Hold a cold spoon over hot soup and the steam turns into cloud. Here the soup is the sea and the spoon is cold air. When the sea is more than about 13 degrees warmer than the air above, snow can fall on the coast.",
+dialsh:"Turn the dials", boardh:"Today's board",
+air:"How cold is the air up in the sky?", airs:"About 1.5 km up, where the clouds are",
+sea:"How warm is the sea?", seas:"The Black Sea is usually 8-10 °C in winter",
+fetch:"How far does the wind travel over the sea?", fetchs:"The longer the trip, the more cloud",
+wind:"Where does the wind come from?", fromsea:"From the sea", fromland:"From land", winds:"Sea wind carries the snow clouds to the coast",
+ground:"How warm is the ground?", grounds:"Above zero, snow melts",
+t_cloud:"Cloud factory", t_day:"Snow day chance", t_man:"Snowman", t_ball:"Snowball fight", t_sled:"Sledding", t_cocoa:"Hot chocolate",
+gapsay:(g)=>g>=13?`The gap is ${g.toFixed(1)} degrees. The factory is running!`:`The gap is ${g.toFixed(1)} degrees. It did not reach the red line (13).`,
+snowcm:(c)=>`Expected snow: about ${c} cm`,
+d_lo:"Pack your bag, school is probably on.", d_mid:"Maybe! Watch the news.", d_hi:"Pyjama party time!",
+man_none:"Not enough snow for a snowman. Wait a bit!", man_ok:(h)=>`Your snowman is about ${h} cm tall.`, man_alt:"A snowman whose size follows the snow",
+b_none:"No snow on the ground, no snowballs.", b_pow:"The snow is powdery and will not stick. No snowballs!", b_wet:"The snow is wet and soaks your gloves. Balls fall apart.", b_good:"Perfect snowball snow! Aim and throw!",
+s_none:"Not enough snow for sledding.", s_ok:"The sled flies!", s_slush:"The snow is slushy and the sled sticks.",
+c_say:(n)=>`${n} cups of hot chocolate sound right.`,
+t_ml:"Learning helper (ML)", ml_helper:"Helper", ml_rule:"Rules", ml_wait:"Learning from pretend snow days...",
+ml_agree:"The helper and the rules agree.", ml_diff:(d)=>`The helper is ${Math.abs(d)} points ${d>0?'more':'less'} sure than the rules.`,
+ml_note:(n,b)=>`A tiny neural network learned from ${n} pretend snow days made by the rules plus a bit of luck. On 500 unseen pretend days its error score (Brier) is ${b}. This shows how ML works. It is not real forecasting skill.`,
+datah:"Real data", datap:"Every number here comes from a published Turkish study; the sources are under each chart. The faded bar was computed here from reported averages.", dtsum:"Open the data table", dth1:"What", dth2:"Value", dth3:"Source",
+clh:"Climate trend", clp:"The sea and the air have been warming for decades. This is not a forecast of future snow, only the trend measured in the past. Numbers are from published studies.",
+c_t1:"Warming per 10 years, °C", c_t2:"Snow and rain: change per 10 years", c_n1:"Black Sea: 1982-2020 (sea), 1980-2020 (air). Turkey: 1980-2022, 28 cities; ERA5-Land: 1970-2022.", c_n2:"Turkey, 1970-2022, ERA5-Land. Snow depth shows the biggest drop found, not an average.",
+c_sea:"Black Sea surface", c_bsair:"Air over the Black Sea region", c_tr28:"Turkey air (28 cities)", c_era:"Turkey air (ERA5-Land)", c_sd:"Snow depth, biggest drop (cm)", c_pr:"Yearly rain and snow, average (mm)",
+wih:"What if we fast-forward?", wip:"This adds the measured warming rates to the dials above. It is not a forecast, only a 'what if it kept going' game.", wil:"How many decades ahead?",
+wi_sea:"Sea", wi_air:"Air", wi_gap:"Gap", wi_snow:"Snow", wi_same:"The sea and the air warm at almost the same speed, so the gap hardly changes. But a warmer ground means more rain and slush instead of snow.",
+winote:"The ground uses 0.4 °C per decade (ERA5-Land). The real future may differ. We found no published sea-effect snow projection for Turkey.",
+gaph:"Why it is not that simple", gapp:"A warmer sea can raise the gap and the moisture. But warmer air turns snow into rain. Below 500 m snow already lasts fewer days, which the authors read as a snow-to-rain shift; above 2000 m there is no clear trend. For Turkey, no published study has shown the outcome yet.",
+famh:"Famous snow days (real numbers)",
+c1h:"January 2012 · İnebolu", c1:"24 cm of snow fell. One airline cancelled 102 flights.", c1c:"Temperature gap: 25.8 °C",
+c2h:"February 2015 · Istanbul", c2:"The snow was so thick you could see only about 100 metres. That is about one football pitch.", c2c:"Temperature gap: 17-18 °C",
+c3h:"2009-2018 · Istanbul airports", c3:"Up to 35-36 cm in a single day. That is 1.6 footballs stacked up!", c3c:"Average gap: 17.6 °C",
+try:"Try it on the board",
+foot:"This is a game: the rules are simplified and it is not a real forecast. Officials decide whether schools close; check MGM for a real forecast. Real numbers: Yavuz et al. 2021 and 2022; Istanbul WRF study 2024. Values not on the cards (wind speed, ground temperature) are guesses."
+}};
+const PRE={2012:{air:-16.8,sea:9,fetch:400,wind:'sea',ground:-3},2015:{air:-9.5,sea:8,fetch:600,wind:'sea',ground:-2},2021:{air:-8.76,sea:9.15,fetch:500,wind:'sea',ground:-1}};
+let L='en',wind='sea';
+try{L=localStorage.getItem('ksp-lang')||'en'}catch(e){}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function applyText(){document.querySelectorAll('[data-i]').forEach(e=>{const v=TX[L][e.dataset.i];if(typeof v==='string')e.innerHTML=v});
+ document.documentElement.lang=L;$('#l_tr').setAttribute('aria-pressed',L==='tr');$('#l_en').setAttribute('aria-pressed',L==='en');$('#man').setAttribute('aria-label',TX[L].man_alt)}
+function man(cm){const svg=$('#man');
+ if(cm<5){svg.innerHTML=`<ellipse cx="100" cy="205" rx="70" ry="12" fill="#D79C90" filter="url(#cut)"/><ellipse cx="100" cy="200" rx="34" ry="6" fill="#F7EBD7"/>`;return}
+ const s=clamp(cm/20,.45,1.15),r1=46*s,r2=33*s,r3=23*s,gy=210;
+ const c1=gy-r1,c2=c1-r1*.7-r2*.65,c3=c2-r2*.7-r3*.65;
+ svg.innerHTML=`<rect x="10" y="${gy-4}" width="180" height="16" fill="#E7B3A7" filter="url(#cut)"/>
+ <circle cx="100" cy="${c1}" r="${r1}" fill="#FBF8F1" filter="url(#cut)"/>
+ <circle cx="100" cy="${c2}" r="${r2}" fill="#FBF8F1" filter="url(#cut)"/>
+ <path d="M${100-r2*.8} ${c2-r2*.55} q${r2*.8} ${r2*.5} ${r2*1.6} 0 l0 ${r2*.28} q${-r2*.8} ${r2*.5} ${-r2*1.6} 0z" fill="#F2B632"/>
+ <circle cx="100" cy="${c3}" r="${r3}" fill="#FBF8F1" filter="url(#cut)"/>
+ <rect x="${100-r3*.95}" y="${c3-r3*1.55}" width="${r3*1.9}" height="${r3*.85}" fill="#B5282F" filter="url(#cut)"/>
+ <rect x="${100-r3*1.3}" y="${c3-r3*.8}" width="${r3*2.6}" height="${r3*.22}" fill="#B5282F"/>
+ <circle cx="${100-r3*.38}" cy="${c3-r3*.15}" r="${r3*.1+1}" fill="#1D2433"/><circle cx="${100+r3*.38}" cy="${c3-r3*.15}" r="${r3*.1+1}" fill="#1D2433"/>
+ <path d="M100 ${c3+r3*.05} l${r3*.9} ${r3*.2} l${-r3*.9} ${r3*.2}z" fill="#D9772B"/>
+ <circle cx="100" cy="${c2+r2*.05}" r="${r2*.07+1}" fill="#1D2433"/><circle cx="100" cy="${c1-r1*.2}" r="${r1*.06+1}" fill="#1D2433"/>`}
+
+const ML={net:null,brier:null,n:2000};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const feat=(air,sea,fetch,w,g)=>[(sea-air-13)/6,Math.min(fetch,200)/200,w,g/4];
+const truth=(air,sea,fetch,w,g)=>{let p=1/(1+Math.exp(-(sea-air-13)/2.2))*Math.min(1,fetch/160)*(w?1:.12);if(g>1)p*=.6;return p};
+function fwd(n,x){const h=n.W1.map((r,j)=>Math.tanh(r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+n.b1[j]));
+ let z=n.b2;for(let j=0;j<h.length;j++)z+=n.W2[j]*h[j];return{h,p:1/(1+Math.exp(-z))}}
+function trainML(){const R=rng(42),H=8,N=ML.n,T=500,X=[],Y=[],P=[];
+ for(let i=0;i<N+T;i++){const air=-20+R()*25,sea=R()*20,fetch=R()*600,w=R()<.5?1:0,g=-8+R()*12;X.push(feat(air,sea,fetch,w,g));Y.push(R()<truth(air,sea,fetch,w,g)?1:0)}
+ const n={W1:Array.from({length:H},()=>Array.from({length:4},()=>(R()-.5)*1.2)),b1:Array(H).fill(0),W2:Array.from({length:H},()=>(R()-.5)*1.2),b2:0};
+ const lr=1.2;
+ for(let e=0;e<350;e++){const gW1=n.W1.map(r=>[0,0,0,0]),gb1=Array(H).fill(0),gW2=Array(H).fill(0);let gb2=0;
+  for(let i=0;i<N;i++){const x=X[i],{h,p}=fwd(n,x),dz=p-Y[i];gb2+=dz;
+   for(let j=0;j<H;j++){gW2[j]+=dz*h[j];const dh=dz*n.W2[j]*(1-h[j]*h[j]);gb1[j]+=dh;for(let k=0;k<4;k++)gW1[j][k]+=dh*x[k]}}
+  n.b2-=lr*gb2/N;for(let j=0;j<H;j++){n.W2[j]-=lr*gW2[j]/N;n.b1[j]-=lr*gb1[j]/N;for(let k=0;k<4;k++)n.W1[j][k]-=lr*gW1[j][k]/N}}
+ let br=0;for(let i=N;i<N+T;i++){const d=fwd(n,X[i]).p-Y[i];br+=d*d}
+ ML.net=n;ML.brier=(br/T).toFixed(3)}
+function mlUpdate(air,sea,fetch,ground,cloud){const T=TX[L];
+ if(!ML.net){$('#mlp').textContent='...';$('#mlbar').style.width='0%';$('#mlsay').textContent=T.ml_wait;$('#mlnote').textContent='';return}
+ const rule=Math.round(cloud*(ground>1?.6:1)),ml=Math.round(100*fwd(ML.net,feat(air,sea,fetch,wind==='sea'?1:0,ground)).p),d=ml-rule;
+ $('#mlp').textContent=ml+' %';$('#mlbar').style.width=ml+'%';$('#rulebar').style.width=rule+'%';
+ $('#mlsay').textContent=Math.abs(d)<10?T.ml_agree:T.ml_diff(d);$('#mlnote').textContent=T.ml_note(ML.n,ML.brier)}
+
+const DL={
+en:{g_non:"Other snow days (average)",g_ses:"Sea-effect days (average)",g_2005:"Feb 2005 (up to)",g_2015:"Feb 2015",g_2021:"Feb 2021 (computed)",g_2012:"Jan 2012 vortex core",
+ s_a_ses:"Atatürk airport, sea-effect",s_f_ses:"Sabiha Gökçen, sea-effect",s_a_non:"Atatürk airport, other",s_f_non:"Sabiha Gökçen, other",s_ine:"İnebolu, Jan 2012",
+ e_bs:"Black Sea type",e_sy:"Synoptic",e_os:"Over-sea convergence",e_tr:"Transition",w_ne:"North-east",w_n:"North",w_nw:"North-west",
+ f_share:"Sea-effect days with gap of 13 °C or more",f_dur:"Event length: average and longest",f_mon:"Events in January and in March (of 95)",f_fetch:"Wind path over the sea",f_inv:"Events with an inversion cap",f_ext:"Extreme Istanbul winters, 21st century",f_tot:"Sea-effect events, 2009-2018",
+ v_dur:"15.9 h and 59 h",v_mon:"51 and 2",v_ext:"4 in 22 years, snow depth 0.5-1 m",
+ dh_gap:"Temperature gap, °C",dh_snow:"Most snow in a day, cm",dh_type:"95 snow events by type",dh_wind:"Which wind brings the snow?",
+ n_gap:"Sea minus air at 1.5 km. Gold line: the 13 °C rule. Yavuz et al. 2021, 2022; Kindap 2010; Istanbul WRF study 2024; Ceylan and Özdemir 2025.",
+ n_snow:"Istanbul airports 2009-2018, plus İnebolu. Yavuz et al. 2021, 2022.",n_type:"Western Black Sea, 2009-2018. Yavuz et al. 2022.",n_wind:"Snowfall episodes at Istanbul, winters 1971-2006. Baltaci et al. 2021."},
+tr:{g_non:"Diğer kar günleri (ortalama)",g_ses:"Deniz etkili günler (ortalama)",g_2005:"Şubat 2005 (en çok)",g_2015:"Şubat 2015",g_2021:"Şubat 2021 (hesaplandı)",g_2012:"Ocak 2012 girdap merkezi",
+ s_a_ses:"Atatürk Havalimanı, deniz etkili",s_f_ses:"Sabiha Gökçen, deniz etkili",s_a_non:"Atatürk Havalimanı, diğer",s_f_non:"Sabiha Gökçen, diğer",s_ine:"İnebolu, Ocak 2012",
+ e_bs:"Karadeniz tipi",e_sy:"Sinoptik",e_os:"Deniz üstü yakınsama",e_tr:"Geçiş",w_ne:"Kuzeydoğu",w_n:"Kuzey",w_nw:"Kuzeybatı",
+ f_share:"Farkı 13 °C veya daha fazla olan deniz etkili günler",f_dur:"Olay süresi: ortalama ve en uzun",f_mon:"Ocak ve Mart'taki olaylar (95 içinde)",f_fetch:"Rüzgârın denizdeki yolu",f_inv:"Tersinme (inversiyon) kapağı olan olaylar",f_ext:"İstanbul'un aşırı kışları, 21. yüzyıl",f_tot:"Deniz etkili olaylar, 2009-2018",
+ v_dur:"15,9 saat ve 59 saat",v_mon:"51 ve 2",v_ext:"22 yılda 4, kar derinliği 0,5-1 m",
+ dh_gap:"Sıcaklık farkı, °C",dh_snow:"Bir günde en çok kar, cm",dh_type:"Türe göre 95 kar olayı",dh_wind:"Kar hangi rüzgârla geliyor?",
+ n_gap:"Deniz eksi 1,5 km yukarıdaki hava. Sarı çizgi: 13 °C kuralı. Yavuz ve ark. 2021, 2022; Kindap 2010; İstanbul WRF çalışması 2024; Ceylan ve Özdemir 2025.",
+ n_snow:"İstanbul havalimanları 2009-2018 ve İnebolu. Yavuz ve ark. 2021, 2022.",n_type:"Batı Karadeniz, 2009-2018. Yavuz ve ark. 2022.",n_wind:"İstanbul'da kar yağışı olayları, 1971-2006 kışları. Baltaci ve ark. 2021."}};
+const CT={sea:[.52,'Oceanology 2021 (Black/Azov seas)'],bsair:[.53,'Oceanology 2021 (Black/Azov seas)'],tr28:[.52,'Şevgin & Öztürk 2024'],era:[.4,'Akyurek et al. 2023']};
+const SRC={g_non:"Yavuz et al. 2022",g_ses:"Yavuz et al. 2022",g_2005:"Kindap 2010",g_2015:"Istanbul WRF study 2024",g_2021:"Ceylan & Özdemir 2025 (computed)",g_2012:"Yavuz et al. 2021",
+ s_a_ses:"Yavuz et al. 2022",s_f_ses:"Yavuz et al. 2022",s_a_non:"Yavuz et al. 2022",s_f_non:"Yavuz et al. 2022",s_ine:"Yavuz et al. 2021",
+ e_bs:"Yavuz et al. 2022 (TAC)",e_sy:"Yavuz et al. 2022 (TAC)",e_os:"Yavuz et al. 2022 (TAC)",e_tr:"Yavuz et al. 2022 (TAC)",w_ne:"Baltaci et al. 2021",w_n:"Baltaci et al. 2021",w_nw:"Baltaci et al. 2021",
+ f_share:"Yavuz et al. 2022",f_dur:"Yavuz et al. 2022 (TAC)",f_mon:"Yavuz et al. 2022 (TAC)",f_fetch:"Yavuz et al. 2022",f_inv:"Yavuz et al. 2022",f_ext:"Deniz et al. 2023",f_tot:"Yavuz et al. 2022 (TAC)"};
+const CH=[
+ {t:'dh_gap',n:'n_gap',mx:28,u:' °C',mark:13,tint:'ice',rows:[['g_non',12.2,'12.2',0],['g_ses',17.6,'17.6',0],['g_2005',14,'14',0],['g_2015',18,'17-18',0],['g_2021',17.91,'17.9',1],['g_2012',25.8,'25.8',0]]},
+ {t:'dh_snow',n:'n_snow',mx:40,u:' cm',tint:'gold',rows:[['s_a_ses',35,'35',0],['s_f_ses',36,'36',0],['s_a_non',7,'7',0],['s_f_non',13,'13',0],['s_ine',24,'24',0]]},
+ {t:'dh_type',n:'n_type',mx:40,u:'',tint:'',rows:[['e_bs',36,'36',0],['e_sy',24,'24',0],['e_os',23,'23',0],['e_tr',12,'12',0]]},
+ {t:'dh_wind',n:'n_wind',mx:111,u:'',tint:'ice',rows:[['w_ne',111,'111',0],['w_n',14,'14',0],['w_nw',4,'4',0]]}];
+function renderData(){const D=DL[L],T=TX[L];
+ $('#datacharts').innerHTML=CH.map((c,ci)=>`<section class="tile ${c.tint}"><h2>${D[c.t]}</h2>`+c.rows.map(r=>{const w=Math.max(2,r[1]/c.mx*100);
+  return `<div class="drow"><span class="dl">${D[r[0]]}</span><div class="bar ${c.mark?'mark':''}" ${c.mark?`style="--m:${c.mark/c.mx*100}%"`:''}><b style="width:${w}%;${r[3]?'opacity:.5;':''}${/non|g_non/.test(r[0])?'background-color:var(--gold)':''}"></b></div><span class="dv">${r[2]}</span></div>`}).join('')+`<p class="fine">${D[c.n]}</p><svg class="deco" width="${44+ci*6}" height="${44+ci*6}" viewBox="-10 -10 20 20" style="right:16px;bottom:10px;transform:rotate(${ci*23}deg)" aria-hidden="true"><use href="#flake"/></svg></section>`).join('');
+ const rows=[['g_non','12.2 °C'],['g_ses','17.6 °C'],['g_2005','≤ 14 °C'],['g_2015','17-18 °C'],['g_2021','17.9 °C'],['g_2012','25.8 °C'],['s_a_ses','35 cm'],['s_f_ses','36 cm'],['s_a_non','7 cm'],['s_f_non','13 cm'],['s_ine','24 cm'],
+  ['f_tot','95'],['e_bs','36'],['e_sy','24'],['e_os','23'],['e_tr','12'],['f_dur',D.v_dur],['f_mon',D.v_mon],['w_ne','111'],['w_n','14'],['w_nw','4'],['f_share','94 %'],['f_inv','79.5 %'],['f_fetch','400-600 km'],['f_ext',D.v_ext],['c_sea','+0.52 °C / 10 y'],['c_bsair','+0.53 °C / 10 y'],['c_tr28','+0.52 °C / 10 y'],['c_era','+0.4 °C / 10 y'],['c_sd','-10.23 cm / 10 y'],['c_pr','-13.6 mm / 10 y']];
+
+ $('#dt').innerHTML=`<tr><th>${T.dth1}</th><th>${T.dth2}</th><th>${T.dth3}</th></tr>`+rows.map(r=>`<tr><td>${D[r[0]]||T[r[0]]}</td><td>${r[1]}</td><td>${SRC[r[0]]||CT[{c_sea:'sea',c_bsair:'bsair',c_tr28:'tr28',c_era:'era'}[r[0]]||'era'][1]}</td></tr>`).join('')}
+function calc(){const air=+$('#air').value,sea=+$('#sea').value,fetch=+$('#fetch').value,ground=+$('#ground').value,T=TX[L];
+ $('#o_air').textContent=air.toFixed(1)+' °C';$('#o_sea').textContent=sea.toFixed(1)+' °C';$('#o_fetch').textContent=fetch+' km';$('#o_ground').textContent=ground.toFixed(1)+' °C';
+ const gap=sea-air,fF=Math.min(1,fetch/160),wF=wind==='sea'?1:.12;
+ let cm=clamp((gap-11)*2.6,0,40)*fF*wF;if(ground>0)cm*=Math.max(.1,1-ground*.35);cm=Math.round(cm);
+ const cloud=Math.round(100/(1+Math.exp(-(gap-13)/2.2))*fF*wF);
+ $('#gap').textContent=gap.toFixed(1)+' °C';$('#gapbar b').style.width=clamp(gap/28*100,0,100)+'%';$('#gapsay').textContent=T.gapsay(gap)+' '+T.snowcm(cm);
+ const dp=cm<1?0:Math.round(100/(1+Math.exp(-(cm-10)/3)));
+ $('#dayp').textContent=dp+' %';$('#daybar').style.width=dp+'%';$('#daysay').textContent=dp<20?T.d_lo:dp<60?T.d_mid:T.d_hi;
+ man(cm);$('#mansay').textContent=cm<5?T.man_none:T.man_ok(Math.round(clamp(cm*4,20,150)));
+ const pack=100*Math.exp(-Math.pow((ground+2)/3,2)),bp=Math.round(pack*Math.min(1,cm/10));
+ $('#ballp').textContent=bp+' / 100';$('#ballbar').style.width=bp+'%';
+ $('#ballsay').textContent=cm<3?T.b_none:ground<-5?T.b_pow:ground>0.5?T.b_wet:T.b_good;
+ const sp=Math.round(100*Math.min(1,cm/15)*(ground<=0?1:.3));
+ $('#sledp').textContent=sp+' / 100';$('#sledbar').style.width=sp+'%';$('#sledsay').textContent=cm<3?T.s_none:ground>0?T.s_slush:T.s_ok;
+ const need=clamp(Math.round((4-ground)*8),0,100),cups=Math.max(1,Math.ceil(need/25));
+ $('#cocoa').textContent=cups;$('#cocoabar').style.width=need+'%';$('#cocoasay').textContent=T.c_say(cups);mlUpdate(air,sea,fetch,ground,cloud)}
+['air','sea','fetch','ground'].forEach(i=>$('#'+i).addEventListener('input',()=>{calc();wi()}));
+function setWind(w){wind=w;$('#w_sea').setAttribute('aria-pressed',w==='sea');$('#w_land').setAttribute('aria-pressed',w==='land');calc()}
+$('#w_sea').onclick=()=>setWind('sea');$('#w_land').onclick=()=>setWind('land');
+document.querySelectorAll('.try').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];['air','sea','fetch','ground'].forEach(k=>$('#'+k).value=p[k]);setWind(p.wind);wi();window.scrollTo({top:document.querySelector('.dials').offsetTop-20,behavior:'smooth'})});
+
+function renderClim(){const T=TX[L];
+ const bar=(l,v,mx,txt)=>`<div class="drow"><span class="dl">${l}</span><div class="bar"><b style="width:${v/mx*100}%"></b></div><span class="dv">${txt}</span></div>`;
+ const k=['sea','bsair','tr28','era'],nm={sea:T.c_sea,bsair:T.c_bsair,tr28:T.c_tr28,era:T.c_era};
+ $('#climcharts').innerHTML=`<section class="tile ice"><h2>${T.c_t1}</h2>`+k.map(x=>bar(nm[x],CT[x][0],.7,'+'+CT[x][0])).join('')+`<p class="fine">${T.c_n1}<br>${k.map(x=>CT[x][1]).filter((v,i,a)=>a.indexOf(v)===i).join('; ')}. City rates range 0.28-0.69.</p></section>
+ <section class="tile"><h2>${T.c_t2}</h2>${bar(T.c_sd,10.23,12,'-10.2')}${bar(T.c_pr,13.6,16,'-13.6')}<p class="fine">${T.c_n2} Akyurek et al. 2023.</p></section>`;
+ wi()}
+function wi(){const T=TX[L],d=+$('#dec').value,air=+$('#air').value,sea=+$('#sea').value,fetch=+$('#fetch').value,g=+$('#ground').value;
+ $('#o_dec').textContent=d+(L==='tr'?' onyıl':' decades');
+ const a2=air+.53*d,s2=sea+.52*d,g2=g+.4*d,fF=Math.min(1,fetch/160),wF=wind==='sea'?1:.12;
+ const f=(a,s,gr)=>{let c=clamp((s-a-11)*2.6,0,40)*fF*wF;if(gr>0)c*=Math.max(.1,1-gr*.35);return Math.round(c)};
+ const c0=f(air,sea,g),c1=f(a2,s2,g2);
+ $('#wiout').innerHTML=`<div class="drow"><span class="dl">${T.wi_sea}</span><span></span><span class="dv">${sea.toFixed(1)} → ${s2.toFixed(1)} °C</span></div><div class="drow"><span class="dl">${T.wi_air}</span><span></span><span class="dv">${air.toFixed(1)} → ${a2.toFixed(1)} °C</span></div><div class="drow"><span class="dl">${T.wi_gap}</span><span></span><span class="dv">${(sea-air).toFixed(1)} → ${(s2-a2).toFixed(1)} °C</span></div><div class="drow"><span class="dl">${T.wi_snow}</span><span></span><span class="dv">${c0} → ${c1} cm</span></div><p class="fine">${T.wi_same}</p>`}
+$('#dec').addEventListener('input',wi);
+function setLang(l){L=l;try{localStorage.setItem('ksp-lang',l)}catch(e){}applyText();renderData();renderClim();calc()}
+$('#l_tr').onclick=()=>setLang('tr');$('#l_en').onclick=()=>setLang('en');
+const fl=$('#flakes');for(let i=0;i<22;i++){const sz=14+(i%4)*6;fl.insertAdjacentHTML('beforeend',`<svg width="${sz}" height="${sz}" viewBox="-10 -10 20 20" style="left:${i*37%100}%;--y:${i*53%90};animation-duration:${9+(i*7)%9}s;animation-delay:${-(i*3)%12}s" aria-hidden="true"><use href="#flake"/></svg>`)}
+
+const INK='#1D2433';
+const face=(x,y,k)=>`<circle cx="${x-4*k}" cy="${y}" r="1.6" fill="${INK}"/><circle cx="${x+4*k}" cy="${y}" r="1.6" fill="${INK}"/><path d="M${x-2.5*k} ${y+3.5*k} q${2.5*k} ${2.5*k} ${5*k} 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="${x-7*k}" cy="${y+3*k}" r="2" fill="#F08A8A" opacity=".85"/><circle cx="${x+7*k}" cy="${y+3*k}" r="2" fill="#F08A8A" opacity=".85"/>`;
+const ICO={
+cloud:`<g filter="url(#cutS)"><circle cx="19" cy="31" r="11" fill="#fff"/><circle cx="31" cy="25" r="13" fill="#fff"/><circle cx="42" cy="32" r="9" fill="#fff"/><rect x="12" y="30" width="38" height="12" rx="6" fill="#fff"/></g>${face(31,33,.9)}`,
+day:`<g filter="url(#cutS)"><rect x="11" y="26" width="32" height="22" rx="4" fill="#F2B632"/><polygon points="7,28 27,9 47,28" fill="#B5282F"/><path d="M13 22 L27 9 L41 22 q-7 -3 -14 0 q-7 -3 -14 0z" fill="#fff"/><rect x="38" y="10" width="5" height="10" fill="#B5282F"/></g>${face(27,37,.8)}`,
+man:`<g filter="url(#cutS)"><circle cx="27" cy="38" r="12" fill="#fff"/><circle cx="27" cy="21" r="10" fill="#fff"/><rect x="19" y="5" width="16" height="9" fill="#B5282F"/><rect x="16" y="12" width="22" height="3.5" fill="#B5282F"/></g><rect x="19" y="12" width="16" height="2.5" fill="#F2B632"/>${face(27,22,.75)}`,
+ball:`<g filter="url(#cutS)"><circle cx="27" cy="30" r="17" fill="#fff"/><path d="M11 24 a16 13 0 0 1 32 0z" fill="#B5282F"/></g><circle cx="27" cy="9" r="4" fill="#F2B632"/>${face(27,32,1)}`,
+sled:`<g filter="url(#cutS)"><rect x="10" y="30" width="34" height="7" rx="3.5" fill="#B5282F"/><circle cx="27" cy="20" r="9" fill="#F8DE8E"/><path d="M18 17 a9 8 0 0 1 18 0z" fill="#B5282F"/></g><path d="M6 45 H46 q5 0 5 -7" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16 37 V45 M38 37 V45" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>${face(27,22,.7)}`,
+book:`<g filter="url(#cutS)"><rect x="9" y="12" width="36" height="32" rx="5" fill="#F8DE8E"/><rect x="9" y="12" width="8" height="32" rx="3" fill="#B5282F"/></g><path d="M42 6 l5 5 -11 11 -6 1 1 -6z" fill="#B5282F"/>${face(30,30,.8)}`,
+cocoa:`<path d="M20 14 q-3 -4 0 -7 M28 14 q-3 -4 0 -7 M36 14 q-3 -4 0 -7" stroke="#B5282F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/><g filter="url(#cutS)"><rect x="10" y="19" width="30" height="27" rx="8" fill="#F8DE8E"/><path d="M40 25 q10 0 10 8 t-10 8" stroke="#B5282F" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="10" y="19" width="30" height="7" rx="3.5" fill="#B5282F"/></g>${face(25,35,.85)}`
+};
+['cloud','day','man','ball','sled','cocoa','book'].forEach((k,i)=>{const t=document.querySelectorAll('.matrix .tile')[i];if(t)t.insertAdjacentHTML('afterbegin',`<svg class="ico" viewBox="0 0 54 54" aria-hidden="true">${ICO[k]}</svg>`)});
+document.querySelectorAll('.tile,.dial').forEach((t,i)=>{const a=(i*47)%360,sz=42+(i%3)*10;
+ t.insertAdjacentHTML('beforeend',`<svg class="deco" width="${sz}" height="${sz}" viewBox="-10 -10 20 20" style="${i%2?'left':'right'}:16px;bottom:14px;transform:rotate(${a}deg)" aria-hidden="true"><use href="#flake"/></svg>`)});
+applyText();renderData();renderClim();calc();
+setTimeout(()=>{trainML();calc()},80);
+</script>

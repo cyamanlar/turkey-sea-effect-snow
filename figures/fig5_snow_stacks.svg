@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="t d" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif">
+<title id="t">How much snow fell: stacks of sheets for each documented extreme</title><desc id="d">Each stack height is proportional to centimetres. Sea-effect events: 35 cm at Atatürk airport and 36 cm at Sabiha Gökçen as maximum daily fresh snow, 24 cm at Inebolu in January 2012. Non-sea-effect snow days reached 7 and 13 cm. A dashed band marks 0.5 to 1 m snow depth in Istanbul's 21st-century extreme winters.</desc>
+<defs>
+<filter id="cut" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/>
+  <feDropShadow in="d" dx="2" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.28"/>
+</filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0.09 0"/>
+</filter>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+  <rect width="7" height="7" fill="none"/><line x1="0" y1="0" x2="0" y2="7" stroke="#232B3A" stroke-width="1.6" opacity=".55"/></pattern>
+</defs>
+<rect width="960" height="600" fill="#F2E9D8"/>
+<rect width="960" height="600" filter="url(#grain)"/>
+<text x="40" y="48" font-size="26" fill="#232B3A" text-anchor="start" font-weight="700" >A centimetre is a sheet of paper</text>
+<text x="40" y="74" font-size="14" fill="#4B5568" text-anchor="start" font-weight="500" >Each stack is drawn to scale: 4 px per cm. Different measures, so compare shapes, not totals.</text>
+<rect x="40" y="120.0" width="880" height="200.0" fill="#FBF8F1" fill-opacity=".55" stroke="#232B3A" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="52" y="140.0" font-size="13" fill="#232B3A" text-anchor="start" font-weight="700" >Istanbul extreme winters, 21st century: snow depth 0.5–1 m (four in 22 years)</text>
+<rect x="100.0" y="516.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.8" y="512.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="101.6" y="508.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.0" y="504.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.8" y="500.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="101.6" y="496.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.0" y="492.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.8" y="488.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="101.6" y="484.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.0" y="480.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.8" y="476.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="101.6" y="472.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.0" y="468.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.8" y="464.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="101.6" y="460.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.0" y="456.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.8" y="452.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="101.6" y="448.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.0" y="444.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.8" y="440.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="101.6" y="436.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.0" y="432.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.8" y="428.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="101.6" y="424.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.0" y="420.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.8" y="416.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="101.6" y="412.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.0" y="408.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.8" y="404.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="101.6" y="400.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.0" y="396.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.8" y="392.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="101.6" y="388.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100.0" y="384.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="100.8" y="380.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="100" y="380.0" width="96" height="140.0" fill="none" filter="url(#cut)" stroke="#232B3A" stroke-width="1.2"/>
+<text x="148" y="370.0" font-size="17" fill="#232B3A" text-anchor="middle" font-weight="700" >35 cm</text>
+<text x="148" y="542" font-size="12.5" fill="#232B3A" text-anchor="middle" font-weight="700" >Atatürk airport</text>
+<text x="148" y="559" font-size="11.5" fill="#4B5568" text-anchor="middle" font-weight="500" >SES max daily fresh</text>
+<rect x="265.0" y="516.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.8" y="512.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="266.6" y="508.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.0" y="504.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.8" y="500.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="266.6" y="496.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.0" y="492.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.8" y="488.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="266.6" y="484.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.0" y="480.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.8" y="476.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="266.6" y="472.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.0" y="468.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.8" y="464.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="266.6" y="460.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.0" y="456.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.8" y="452.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="266.6" y="448.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.0" y="444.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.8" y="440.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="266.6" y="436.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.0" y="432.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.8" y="428.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="266.6" y="424.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.0" y="420.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.8" y="416.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="266.6" y="412.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.0" y="408.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.8" y="404.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="266.6" y="400.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.0" y="396.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.8" y="392.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="266.6" y="388.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="265.0" y="384.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265.8" y="380.0" width="96" height="3.4" fill="#3F6F7A" opacity="0.78"/>
+<rect x="266.6" y="376.0" width="96" height="3.4" fill="#3F6F7A" opacity="1.0"/>
+<rect x="265" y="376.0" width="96" height="144.0" fill="none" filter="url(#cut)" stroke="#232B3A" stroke-width="1.2"/>
+<text x="313" y="366.0" font-size="17" fill="#232B3A" text-anchor="middle" font-weight="700" >36 cm</text>
+<text x="313" y="542" font-size="12.5" fill="#232B3A" text-anchor="middle" font-weight="700" >Sabiha Gökçen</text>
+<text x="313" y="559" font-size="11.5" fill="#4B5568" text-anchor="middle" font-weight="500" >SES max daily fresh</text>
+<rect x="460.0" y="516.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="460.8" y="512.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="461.6" y="508.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="460.0" y="504.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="460.8" y="500.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="461.6" y="496.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="460.0" y="492.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="460" y="492.0" width="96" height="28.0" fill="none" filter="url(#cut)" stroke="#232B3A" stroke-width="1.2"/>
+<text x="508" y="482.0" font-size="17" fill="#232B3A" text-anchor="middle" font-weight="700" >7 cm</text>
+<text x="508" y="542" font-size="12.5" fill="#232B3A" text-anchor="middle" font-weight="700" >Atatürk airport</text>
+<text x="508" y="559" font-size="11.5" fill="#4B5568" text-anchor="middle" font-weight="500" >non-SES max</text>
+<rect x="625.0" y="516.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="625.8" y="512.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="626.6" y="508.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="625.0" y="504.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="625.8" y="500.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="626.6" y="496.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="625.0" y="492.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="625.8" y="488.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="626.6" y="484.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="625.0" y="480.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="625.8" y="476.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="626.6" y="472.0" width="96" height="3.4" fill="#2F3F63" opacity="1.0"/>
+<rect x="625.0" y="468.0" width="96" height="3.4" fill="#2F3F63" opacity="0.78"/>
+<rect x="625" y="468.0" width="96" height="52.0" fill="none" filter="url(#cut)" stroke="#232B3A" stroke-width="1.2"/>
+<text x="673" y="458.0" font-size="17" fill="#232B3A" text-anchor="middle" font-weight="700" >13 cm</text>
+<text x="673" y="542" font-size="12.5" fill="#232B3A" text-anchor="middle" font-weight="700" >Sabiha Gökçen</text>
+<text x="673" y="559" font-size="11.5" fill="#4B5568" text-anchor="middle" font-weight="500" >non-SES max</text>
+<rect x="820.0" y="516.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.8" y="512.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="821.6" y="508.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.0" y="504.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820.8" y="500.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="821.6" y="496.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820.0" y="492.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.8" y="488.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="821.6" y="484.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.0" y="480.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820.8" y="476.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="821.6" y="472.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820.0" y="468.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.8" y="464.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="821.6" y="460.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.0" y="456.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820.8" y="452.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="821.6" y="448.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820.0" y="444.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.8" y="440.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="821.6" y="436.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="820.0" y="432.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820.8" y="428.0" width="96" height="3.4" fill="#C0583A" opacity="0.78"/>
+<rect x="821.6" y="424.0" width="96" height="3.4" fill="#C0583A" opacity="1.0"/>
+<rect x="820" y="424.0" width="96" height="96.0" fill="none" filter="url(#cut)" stroke="#232B3A" stroke-width="1.2"/>
+<text x="868" y="414.0" font-size="17" fill="#232B3A" text-anchor="middle" font-weight="700" >24 cm</text>
+<text x="868" y="542" font-size="12.5" fill="#232B3A" text-anchor="middle" font-weight="700" >İnebolu, Jan 2012</text>
+<text x="868" y="559" font-size="11.5" fill="#4B5568" text-anchor="middle" font-weight="500" >max in event</text>
+<line x1="40" y1="520" x2="920" y2="520" stroke="#232B3A" stroke-width="2"/>
+<text x="40" y="582" font-size="11.5" fill="#4B5568" text-anchor="start" font-weight="500" >Source: Yavuz et al. 2022 (Atmosphere 13, 657); Yavuz et al. 2021 (Nat. Hazards 108); Deniz et al. 2023 (Int. J. Global Warming).</text>
+</svg>
