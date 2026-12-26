@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year Snow Blanket</title>
+<meta name="claude:search" content="Interactive New Year snow map of Türkiye in Turkish and English. A knitted-blanket map of 81 provinces where every stitch is one possible weather: white snow, blue rain, yellow sun, grey cloud. Shows this year's ensemble forecast, the usual chance from 36 winters, a guessing game for children, a forecast report card and a lesson plan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* A red wool blanket; the map is knitted on it and every stitch is one possible weather. One festive look in both themes. */
+:root{color-scheme:light;--red:#8C1D2C;--deep:#6B1220;--cream:#FFF1DC;--ink:#2B1118;--soft:#6A4A50;--snow:#FFFFFF;--rain:#2F7FD6;--sun:#FFC62E;--cloud:#A9A3BA;--moss:#6E9950;--head:'Fredoka','Trebuchet MS',sans-serif;--body:'Atkinson Hyperlegible Next',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--cream);font:17px/1.55 var(--body);overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.2vw,3.2rem);font-weight:700}h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:600}h3{font-size:1.2rem;font-weight:600}
+p{margin:.5rem 0;max-width:68ch}a{color:inherit}
+button,select{font:600 1rem var(--head);min-height:44px;border-radius:12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:18px 6px}
+.lang{display:flex;gap:6px}.lang button,.seg button,.days button{border:2px solid var(--cream);background:none;color:var(--cream);padding:6px 14px}
+[aria-pressed=true]{background:var(--cream)!important;color:var(--ink)!important}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 26px;margin-block:10px}.seg{display:flex;flex-wrap:wrap;gap:6px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 8px;margin-inline:-4px}.days button{flex:none;line-height:1.15;padding:5px 12px}.days small{display:block;font:400 .82rem var(--body)}
+.main{display:grid;gap:18px;align-items:start}@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 350px}}
+#map{position:relative;aspect-ratio:900/392;width:100%}#map canvas,#map svg{position:absolute;inset:0;width:100%;height:100%}
+#map path{fill:transparent;stroke:rgba(70,10,22,.55);stroke-width:.8;cursor:pointer}#map path:hover{stroke:#2B1118;stroke-width:1.8}#map path.on{stroke:#2B1118;stroke-width:2.6}
+#map text{font:600 11.5px var(--head);fill:#2B1118;paint-order:stroke;stroke:#FFF1DC;stroke-width:3.4px;stroke-linejoin:round;text-anchor:middle;pointer-events:none}
+@media(max-width:700px){#map text{font-size:25px;stroke-width:6px}#rel text{font-size:21px!important}}
+#map use{pointer-events:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;padding:0;list-style:none}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-inline-end:7px;vertical-align:-2px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px 36px;margin-top:22px}.top div div{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin-top:7px}.top u{display:block;height:16px;border-radius:6px;background:#fff}.top b{font-family:var(--head)}
+.note{font-size:.95rem;opacity:.95}.stale{background:var(--sun);color:var(--ink);padding:8px 14px;border-radius:12px}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:16px 18px 18px}
+.card select{width:100%;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0 10px;font-size:1.15rem}
+.scene{display:block;width:100%;height:auto;border-radius:14px;margin-block:10px}
+.ten{display:flex;gap:1px;margin-block:4px}.ten svg{width:10%;max-width:31px;height:auto}.ten svg.no{opacity:.2}
+.row{margin-top:12px}.row b{font:700 1.7rem/1 var(--head)}.row span{color:var(--soft)}
+.mix{display:flex;height:20px;border-radius:8px;overflow:hidden;border:2px solid var(--ink);margin-top:6px}.mix i{display:block}
+.yrs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin-top:6px}.yrs i{font:600 13px/26px var(--body);text-align:center;font-style:normal;border-radius:6px;background:var(--moss);color:#14230A}.yrs i.s{background:#fff;box-shadow:inset 0 0 0 2px var(--rain);color:var(--ink)}
+</style>
+<div class="w">
+<header><h1 data-t="title"></h1><div class="lang" role="group" aria-label="Dil / Language"><button id="lt">Türkçe</button><button id="le">English</button></div></header>
+<p data-t="lead"></p>
+<div class="ctl"><div class="seg" id="when" role="group"></div><div class="seg" id="what" role="group"></div></div>
+<div class="days" id="days" role="group"></div>
+<p class="stale" id="stale" hidden></p>
+<div class="main">
+<div><div id="map"><canvas></canvas><svg viewBox="0 0 900 392" aria-hidden="true"></svg></div>
+<ul class="key" id="key"></ul><div class="top" id="top"></div><p class="note" id="src"></p></div>
+<section class="card" aria-live="polite"><label for="pick" class="note" data-t="pick"></label><select id="pick"></select><div id="panel"></div></section>
+</div></div>
+
+<style>
+.band{padding-block:44px;margin-top:40px}.b1{background:var(--cream);color:var(--ink)}.b2{background:var(--deep);margin-top:0}.b3{background:var(--red);margin-top:0;padding-bottom:60px}
+.game{display:grid;gap:14px 40px;margin-top:16px}@media(min-width:860px){.game{grid-template-columns:1fr 1fr}}
+.guess{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-block:12px}.guess button{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0}.guess button.me{background:var(--sun)}.guess button.ok{background:var(--rain);color:#fff}
+.go{border:0;background:var(--red);color:#fff;padding:8px 22px}
+.two{display:grid;gap:26px 44px;margin-top:18px}@media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:2px 10px;margin-top:12px}.sk div{grid-column:1/3}.sk u{display:block;text-decoration:none;height:18px;border-radius:6px;background:var(--cloud)}.sk u.me{background:var(--sun)}.sk b{font-family:var(--head);line-height:18px}
+#rel{width:100%;height:auto;display:block}#rel text{font:14px var(--body);fill:var(--cream)}
+details{margin-top:16px;border-top:2px solid rgba(255,241,220,.35);padding-top:12px}summary{font:600 1.2rem var(--head);cursor:pointer;min-height:32px}
+ol,ul{padding-inline-start:1.3em}li{margin-block:5px;max-width:75ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:start;padding:5px 10px 5px 0;border-bottom:1px solid rgba(255,241,220,.25);font-variant-numeric:tabular-nums}
+</style>
+<section class="band b1"><div class="w"><h2 data-t="gT"></h2><p data-t="gL"></p><div class="game"><div id="gq"></div><div id="ga" aria-live="polite"></div></div></div></section>
+<section class="band b2"><div class="w"><h2 data-t="rT"></h2><p id="rL"></p><div class="two"><div><h3 data-t="relT"></h3><p class="note" data-t="relL"></p><svg id="rel" viewBox="0 0 520 330" role="img"></svg></div><div id="skill"></div></div></div></section>
+<section class="band b3"><div class="w"><h2 data-t="hT"></h2><div id="how"></div>
+<details><summary data-t="tT"></summary><div id="teach"></div></details>
+<details><summary data-t="allT"></summary><div class="scroll" id="all"></div></details>
+<details><summary data-t="refT"></summary><div id="refs"></div></details></div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sm" viewBox="0 0 40 52"><circle cx="20" cy="38" r="13" fill="#fff" stroke="#2B1118" stroke-width="2"/><circle cx="20" cy="18" r="9.5" fill="#fff" stroke="#2B1118" stroke-width="2"/><path d="M11 10h18M14 10V2h12v8z" fill="#2B1118" stroke="#2B1118" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 18l9 2-9 2z" fill="#F47B20"/><circle cx="16.5" cy="16" r="1.4" fill="#2B1118"/><circle cx="23.5" cy="16" r="1.4" fill="#2B1118"/><path d="M11 25q9 6 18 0l-1 4q-8 4-16 0zM25 28l3 9-5 1-1-8z" fill="#D7263D"/><circle cx="20" cy="37" r="1.5" fill="#2B1118"/><circle cx="20" cy="43" r="1.5" fill="#2B1118"/></symbol>
+<symbol id="um" viewBox="0 0 44 52"><path d="M22 6v36q0 6-6 6t-5-5" fill="none" stroke="#2B1118" stroke-width="3" stroke-linecap="round"/><path d="M2 26Q4 6 22 6t20 20q-5-5-10 0-5-5-10 0-5-5-10 0-5-5-10 0z" fill="#2F7FD6" stroke="#2B1118" stroke-width="2" stroke-linejoin="round"/><path d="M12 26Q13 11 22 6q9 5 10 20" fill="none" stroke="#fff" stroke-width="1.6"/></symbol>
+<symbol id="su" viewBox="0 0 52 52"><g stroke="#2B1118" stroke-width="2"><path d="M26 1l5 8 9-3 0 10 9 3-6 7 6 7-9 3 0 10-9-3-5 8-5-8-9 3 0-10-9-3 6-7-6-7 9-3 0-10 9 3z" fill="#FFC62E" stroke-linejoin="round"/><circle cx="26" cy="26" r="13" fill="#FFE08A"/></g><path d="M14 22h24l-2 6q-5 3-8-2h-4q-3 5-8 2z" fill="#2B1118"/><path d="M20 32q6 5 12 0" fill="none" stroke="#2B1118" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="cl" viewBox="0 0 56 40"><path d="M14 36a11 11 0 0 1 0-22 14 14 0 0 1 27-2 12 12 0 0 1 2 24z" fill="#D9D5E3" stroke="#2B1118" stroke-width="2"/><circle cx="23" cy="24" r="1.6" fill="#2B1118"/><circle cx="33" cy="24" r="1.6" fill="#2B1118"/><path d="M25 29h6" stroke="#2B1118" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={
+tr:{title:'Yılbaşında kar var mı?',lead:'Haritadaki her ilmek, olabilecek bir havadır. Beyaz ilmek çoksa kar ihtimali yüksektir. Bir ile dokun.',pick:'İlini seç',
+when:['Bu yıl','Her yıl'],what:['Hava nasıl?','Kar yağar mı?','Yerde kar var mı?'],
+k:{s:'Kar yağar',r:'Yağmur yağar',u:'Güneşli',c:'Bulutlu',nf:'Kar yağmaz',g:'Yerde kar var',ng:'Yerde kar yok'},
+fall:'Kar yağar mı?',ground:'Yerde kar var mı?',elev:(m)=>m+' m yüksekte',
+ten:(n,p)=>p<.01?'Neredeyse hiç.':n===0?'10 günün hiçbirinde beklenmez, ama ihtimal sıfır değil.':n===10?(p>.99?'Neredeyse kesin.':'10 günün neredeyse hepsinde, ama söz değil.'):`Böyle 10 günün yaklaşık ${n} tanesinde evet, ${10-n} tanesinde hayır.`,
+usual:p=>`Olağan bir yılbaşında: ${p}`,temp:(a,b,c)=>`Gün ortalaması ${a}°, en olası aralık ${b}° ile ${c}°`,clT:t=>`Yılbaşı günlerinin ortalaması ${t}°`,ci:(a,b)=>`Emin olduğumuz aralık: ${a} ile ${b}`,
+sky:{s:'En olası hava: kar',r:'En olası hava: yağmur',u:'En olası hava: güneş',c:'En olası hava: bulut'},
+cold:'Güneşli ama soğuk: atkını al.',top:['Kar yağma ihtimali en yüksek','Yerde kar ihtimali en yüksek'],yrs:'Uydu, 1 Ocak gecesi şehir merkezinde ne gördü?',yrsN:n=>`22 yılbaşının ${n} tanesinde kar vardı (beyaz kutular).`,
+src:(d,n)=>`Tahmin ${d} sabahı 50 ayrı bilgisayar senaryosuyla yapıldı. “Gün”, Türkiye saatiyle 03.00’ten ertesi 03.00’e kadardır; yerdeki kar gece 03.00 içindir. Renkler il merkezini gösterir, dağlar daha karlıdır. Resmî uyarı için MGM’ye bak.`,
+srcC:'29 Aralık–4 Ocak günlerinin 36 kışlık (1990/91–2025/26) ortalaması. Bu bir hava tahmini değildir. Renkler il merkezini gösterir, dağlar daha karlıdır.',
+stale:d=>`Bu tahmin ${d} gün önce yapıldı, eskidi. “Her yıl” düğmesi hâlâ geçerli.`,noLive:'Yılbaşına 14 günden fazla var. O kadar ilerisini gün gün tahmin edemeyiz, bu yüzden her yılki ihtimali gösteriyoruz.',eve:'yılbaşı gecesi',ny:'yeni yıl',
+gT:'Önce sen tahmin et',gL:'Sayılara bakmadan söyle: 10 yılbaşının kaçında bu ilin merkezinde yerde kar olur?',gQ:(n,i)=>`${i}. soru, toplam 5: ${n}`,gHint:'Haritadaki yerini düşün. Denize yakın mı? Yüksekte mi?',next:'Sıradaki il',again:'Yeniden oyna',
+gA:(n,a,m)=>a===m?`Tam isabet! ${n} için cevap 10’da ${a}.`:Math.abs(a-m)===1?`Çok yakın. ${n} için cevap 10’da ${a}, sen ${m} dedin.`:`${n} için cevap 10’da ${a}, sen ${m} dedin.`,
+why:(p)=>(p.elev>=1000?`${p.name} ${p.elev} metre yüksekte. Her 1000 metrede hava yaklaşık 6,5 derece soğur.`:p.elev<150?`${p.name} yalnızca ${p.elev} metre yüksekte.`:`${p.name} ${p.elev} metre yüksekte.`)+` Yılbaşı günlerinde ortalama ${num(p.t,1)}°. `+(p.t>4?'Bu sıcaklıkta yağış çoğunlukla yağmur olur, yağan kar da çabuk erir.':p.t<-2?'Hava donma noktasının altında, bu yüzden yağan kar erimeden kalır.':'Donma noktasına yakın: bir yıl kar, öbür yıl yağmur.'),
+gEnd:s=>`Beş ilde toplam ${s} adım şaştın. `+(s<=5?'Harika bir iklim dedektifisin.':s<=12?'İyi gidiyorsun. Yükseklik ipucunu kullanınca daha da yaklaşırsın.':'İpucu: Doğuda ve yüksekte kar kalır, sahilde erir.'),
+rT:'Tahminimizin karnesi',relT:'Dediğimiz oldu mu?',relL:'İyi bir tahminci “%70” dediği günlerin 10’da 7’sinde haklı çıkar. Noktalar çizgiye ne kadar yakınsa o kadar iyi.',ax:['Biz ne dedik','Gerçekte ne oldu'],
+hT:'Nasıl yaptık, nerede yanılırız?',tT:'Öğretmenler için 15 dakikalık etkinlik',allT:'81 ilin tüm sayıları',refT:'Kaynaklar',th:['İl','Bu yıl 1 Ocak: yağar','Bu yıl: yerde','Her yıl: yağar','Her yıl: yerde','Uydu 2005–2026']},
+en:{title:'Will there be snow at New Year?',lead:'Every stitch on this map is one possible weather. Many white stitches mean a high chance of snow. Tap a province.',pick:'Choose a province',
+when:['This year','A usual year'],what:['What weather?','Will snow fall?','Snow on the ground?'],
+k:{s:'Snow falls',r:'Rain falls',u:'Sunny',c:'Cloudy',nf:'No snow falls',g:'Snow on the ground',ng:'No snow on the ground'},
+fall:'Will snow fall?',ground:'Snow on the ground?',elev:m=>m+' m above the sea',
+ten:(n,p)=>p<.01?'Almost never.':n===0?'Not expected on any of 10 such days, but the chance is not zero.':n===10?(p>.99?'Almost certain.':'On nearly all of 10 such days, but it is not a promise.'):`Out of 10 days like this, about ${n} yes and ${10-n} no.`,
+usual:p=>`At a usual New Year: ${p}`,temp:(a,b,c)=>`Day average ${a}°, most likely ${b}° to ${c}°`,clT:t=>`Average of New Year days: ${t}°`,ci:(a,b)=>`Range we are confident in: ${a} to ${b}`,
+sky:{s:'Most likely: snow',r:'Most likely: rain',u:'Most likely: sun',c:'Most likely: cloud'},
+cold:'Sunny but cold: take your scarf.',top:['Highest chance of falling snow','Highest chance of snow on the ground'],yrs:'What did the satellite see in the city centre on New Year’s night?',yrsN:n=>`Snow in ${n} of 22 New Years (white boxes).`,
+src:d=>`Forecast made on the morning of ${d} from 50 computer scenarios. A “day” runs from 03:00 to 03:00 in Türkiye; snow on the ground is for 03:00 at night. Colours show the province centre; mountains are snowier. For official warnings see MGM.`,
+srcC:'Average of 29 December–4 January over 36 winters (1990/91–2025/26). This is not a forecast. Colours show the province centre; mountains are snowier.',
+stale:d=>`This forecast is ${d} days old and out of date. “A usual year” is still valid.`,noLive:'New Year is more than 14 days away. Nobody can forecast single days that far ahead, so we show the usual chance.',eve:'New Year’s Eve',ny:'New Year’s Day',
+gT:'You guess first',gL:'Without looking at the numbers: in how many of 10 New Years is there snow on the ground in this city centre?',gQ:(n,i)=>`Question ${i} of 5: ${n}`,gHint:'Think of its place on the map. Near the sea? High up?',next:'Next province',again:'Play again',
+gA:(n,a,m)=>a===m?`Exactly right! For ${n} the answer is ${a} in 10.`:Math.abs(a-m)===1?`Very close. For ${n} it is ${a} in 10, you said ${m}.`:`For ${n} it is ${a} in 10, you said ${m}.`,
+why:p=>`${p.name} is ${p.elev} m above the sea.`+(p.elev>=1000?' Air cools by about 6.5 degrees for every 1000 m.':'')+` New Year days average ${num(p.t,1)}°. `+(p.t>4?'At this temperature it mostly rains, and snow melts fast.':p.t<-2?'It is below freezing, so snow that falls stays.':'It is close to freezing: snow one year, rain the next.'),
+gEnd:s=>`Over five provinces you were ${s} steps off in total. `+(s<=5?'You are a great climate detective.':s<=12?'Good going. The height clue will bring you closer.':'Clue: snow stays in the east and high up, and melts on the coast.'),
+rT:'Our forecast’s report card',relT:'Did it happen as often as we said?',relL:'A good forecaster who says “70%” is right on 7 of 10 such days. The closer the dots are to the line, the better.',ax:['What we said','What happened'],
+hT:'How we made it, and where we can be wrong',tT:'A 15-minute activity for teachers',allT:'All numbers for the 81 provinces',refT:'Sources',th:['Province','This year 1 Jan: falls','This year: ground','Usual: falls','Usual: ground','Satellite 2005–2026']}};
+let L=/^tr/i.test(navigator.language||'tr')?'tr':'en';try{L=localStorage.nyLang||L}catch(e){}
+const num=(x,d=0)=>{const v=x.toFixed(d).replace(/^-(?=0(\.0*)?$)/,'').replace('-','−');return L==='tr'?v.replace('.',','):v};
+const pct=p=>{const v=p>0&&p<.01?(L==='tr'?'1’den az':'<1'):num(p*100);return L==='tr'?'%'+v:v+'%'};
+const short=p=>p>0&&p<.01?(L==='tr'?'<%1':'<1%'):pct(p);
+const COL={s:'#FFFFFF',r:'#2F7FD6',u:'#FFC62E',c:'#A9A3BA',nf:'#A9A3BA',g:'#FFFFFF',ng:'#6E9950'};
+const AS=[34,6,35,25,65,61,7,58,42,21,36,22,55,14,1,38,30,27,26,16,37,48,10,44,17,63];
+let clim,live,map,val,st={when:0,what:0,day:null,p:34},stitch=[],W=0;
+const get=u=>fetch('newyear/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+
+/* ---------- probabilities of the current view: list of [key, share] ---------- */
+function vals(pl){const i=pl-1;if(st.when===0&&live){const d=live.days[st.day];return{fall:d.fall[i],rain:d.rain[i],sun:d.sun[i],cloud:d.cloud[i],ground:d.ground[i],t:d.t[i],lo:d.t_lo[i],hi:d.t_hi[i]}}
+ const c=clim.provinces[i];return{fall:c.fall,rain:c.rain,sun:c.sun,cloud:c.cloud,ground:c.ground,t:c.t}}
+function parts(pl){const v=vals(pl);return st.what===0?[['s',v.fall],['r',v.rain],['u',v.sun],['c',v.cloud]]:st.what===1?[['s',v.fall],['nf',1-v.fall]]:[['g',v.ground],['ng',1-v.ground]]}
+
+/* ---------- knitting: a stable rank per stitch, so the share of white stitches equals the probability ---------- */
+function knit(){const cv=$('map').firstElementChild,b=cv.clientWidth,h=b*392/900,dpr=Math.min(2,devicePixelRatio||1);if(!b)return;W=b;cv.width=b*dpr;cv.height=h*dpr;
+ const ctx=cv.getContext('2d'),k=900/b,sz=Math.max(4,b/150),sw=sz*k,sh=sz*.8*k;stitch=[];
+ for(const pl in map){const path=new Path2D(map[pl].d),n=map[pl].d.match(/-?[\d.]+/g).map(Number);let x0=1e9,x1=0,y0=1e9,y1=0;for(let i=0;i<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1])}
+  const a=[];ctx.setTransform(1,0,0,1,0,0);for(let j=Math.floor(y0/sh);j*sh<=y1;j++)for(let i=Math.floor(x0/sw);i*sw<=x1;i++){const x=(i+.5)*sw,y=(j+.5)*sh;if(ctx.isPointInPath(path,x,y)){let q=Math.imul(i+7,374761393)^Math.imul(j+3,668265263);q=Math.imul(q^q>>>13,1274126177);a.push([x/k,y/k,(q^q>>>16)>>>0])}}
+  a.sort((u,v)=>u[2]-v[2]);stitch.push([+pl,a])}
+ paint()}
+function paint(){const cv=$('map').firstElementChild,ctx=cv.getContext('2d'),dpr=cv.width/W,s=Math.max(4,W/150);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
+ ctx.fillStyle='rgba(60,8,20,.35)';ctx.save();ctx.scale(W/900,W/900);for(const p in map)ctx.fill(new Path2D(map[p].d));ctx.restore();ctx.lineCap='round';ctx.lineWidth=s*.42;
+ const by={};for(const[pl,a]of stitch){let c=0,i=0;const pr=parts(pl);pr.forEach(([key,v],m)=>{c+=v;const end=m===pr.length-1?a.length:Math.round(c*a.length);for(;i<end;i++)(by[key]??=[]).push(a[i])})}
+ for(const key in by){ctx.strokeStyle=COL[key];ctx.beginPath();for(const[x,y]of by[key]){ctx.moveTo(x-s*.3,y-s*.3);ctx.lineTo(x,y+s*.22);ctx.lineTo(x+s*.3,y-s*.3)}ctx.stroke()}
+ overlay()}
+function overlay(){const sv=$('map').lastElementChild,small=W<640,fs=small?25:11.5;let h='';for(const p in map)h+=`<path d="${map[p].d}" data-p="${p}"${+p===st.p?' class="on"':''}><title>${esc(clim.provinces[p-1].name)}</title></path>`;
+ const box=[],hit=b=>box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);let ic='',tx='';
+ const lab=(p,force)=>{const[x,y]=map[p].l,t=clim.provinces[p-1].name+(st.what?' '+short(parts(p)[0][1]):''),w=t.length*fs*.29,cx=Math.min(896-w,Math.max(w+4,x)),b=[cx-w,y-fs*.7,cx+w,y+fs*.5];if(!force&&hit(b))return;box.push(b);tx+=`<text x="${cx}" y="${y+4}">${esc(t)}</text>`};
+ lab(st.p,1);
+ /* a character appears only where its chance is at least one half */
+ const sp={s:'sm',r:'um',u:'su',g:'sm'},z=small?58:34;for(const key of['s','r','u','g']){let c=0;for(const[p,v]of Object.keys(map).map(p=>[p,(parts(p).find(q=>q[0]===key)||[0,0])[1]]).sort((a,b)=>b[1]-a[1])){if(v<.5||c>=(small?2:4))break;const[x,y]=map[p].l,b=[x-z*.7,y-z*.8,x+z*.7,y+z*.6];if(hit(b))continue;box.push(b);ic+=`<use href="#${sp[key]}" x="${x-z/2}" y="${y-z*.7}" width="${z}" height="${z*1.2}"/>`;c++}}
+ for(const p of AS.slice(0,small?7:26))if(p!==st.p)lab(p);
+ sv.innerHTML=h+ic+tx;
+ const t=T[L].k,ks=st.what===0?['s','r','u','c']:st.what===1?['s','nf']:['g','ng'];$('key').innerHTML=ks.map(k=>`<li><i style="background:${COL[k]}"></i>${t[k]}</li>`).join('')}
+
+/* ---------- province card ---------- */
+const ten=(p,ic='sm')=>`<div class="ten" role="img" aria-label="${Math.round(p*10)} / 10">`+Array.from({length:10},(_,i)=>`<svg viewBox="0 0 40 52"${i<Math.round(p*10)?'':' class="no"'}><use href="#${ic}"/></svg>`).join('')+'</div>';
+function scene(v){const m=[['s',v.fall],['r',v.rain],['u',v.sun],['c',v.cloud]].sort((a,b)=>b[1]-a[1])[0][0],sky={s:'#7FA6CF',r:'#4F6F93',u:'#8FD0F2',c:'#A7B2C6'}[m],g=v.ground>=.5?'#fff':'#6E9950';let d='';
+ for(let i=0;i<26;i++){const x=(i*73)%320,y=(i*41)%104;d+=m==='s'?`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff"/>`:m==='r'?`<path d="M${x} ${y}l-4 11" stroke="#CFE4FA" stroke-width="2.4" stroke-linecap="round"/>`:''}
+ const who={s:'<use href="#sm" x="126" y="34" width="68" height="88"/>',r:'<use href="#um" x="122" y="26" width="78" height="92"/><use href="#cl" x="30" y="8" width="74" height="52"/>',u:'<use href="#su" x="116" y="8" width="92" height="92"/>'+(v.t<8?'<path d="M136 78q26 18 52 0l-2 11q-24 14-48 0zM176 88l8 24-12 3-4-23z" fill="#D7263D" stroke="#2B1118" stroke-width="2" stroke-linejoin="round"/>':'<g transform="translate(238 108)"><ellipse rx="30" ry="11" fill="#D7263D" stroke="#2B1118" stroke-width="2"/><ellipse rx="13" ry="4" fill="'+g+'" stroke="#2B1118" stroke-width="2"/></g>'),c:'<use href="#cl" x="104" y="20" width="112" height="80"/>'}[m];
+ return[m,`<svg class="scene" viewBox="0 0 320 132" role="img" aria-label="${T[L].sky[m]}"><rect width="320" height="132" fill="${sky}"/>${m==='u'||m==='c'?'':d}<path d="M0 108q80-16 160-4t160-2v30H0z" fill="${g}"/>${who}</svg>`]}
+function panel(){const t=T[L],c=clim.provinces[st.p-1],v=vals(st.p),[m,sv]=scene(v),yr=st.when===0&&live;
+ const row=(q,p,u,ci)=>`<div class="row"><h3>${q}</h3>${ten(p)}<b>${pct(p)}</b> <span>${yr?t.usual(pct(u)):t.ci(pct(ci[0]),pct(ci[1]))}</span><p class="note">${t.ten(Math.round(p*10),p)}</p></div>`;
+ $('panel').innerHTML=`<p class="note">${t.elev(c.elev)}. ${yr?t.temp(num(v.t),num(v.lo),num(v.hi)):t.clT(num(v.t))}.</p>${sv}<h3>${m==='u'&&v.t<8?t.cold:t.sky[m]}</h3><div class="mix" role="img" aria-label="${[['s',v.fall],['r',v.rain],['u',v.sun],['c',v.cloud]].map(q=>t.k[q[0]]+' '+pct(q[1])).join(', ')}">${[['s',v.fall],['r',v.rain],['u',v.sun],['c',v.cloud]].map(q=>`<i style="width:${q[1]*100}%;background:${COL[q[0]]}"></i>`).join('')}</div>`
+ +row(t.fall,v.fall,c.fall,c.fall_ci)+row(t.ground,v.ground,c.ground,c.ground_ci)+`<div class="row"><h3>${t.yrs}</h3><div class="yrs">${c.sat.map((s,i)=>`<i${s?' class="s"':''}>${String(5+i).padStart(2,'0')}</i>`).join('')}</div><p class="note">${t.yrsN(c.sat.reduce((a,b)=>a+b))}</p></div>`}
+
+/* ---------- game ---------- */
+let G;const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function newGame(){const s=clim.provinces.slice().sort((a,b)=>a.ground-b.ground),q=[0,1,2,3,4].map(i=>s[Math.min(80,i*16+(Math.random()*17|0))].plate);G={q:shuf(q),i:0,off:0,me:null};game()}
+function game(){const t=T[L],p=clim.provinces[G.q[G.i]-1],a=Math.round(p.ground*10);
+ $('gq').innerHTML=`<h3>${t.gQ(esc(p.name),G.i+1)}</h3><p class="note">${t.gHint}</p><div class="guess">${Array.from({length:11},(_,i)=>`<button data-g="${i}" class="${G.me===null?'':i===a?'ok':i===G.me?'me':''}"${G.me===null?'':' disabled'}>${i}</button>`).join('')}</div>`;
+ $('ga').innerHTML=G.me===null?'':ten(p.ground)+`<h3>${t.gA(esc(p.name),a,G.me)}</h3><p>${esc(t.why(p))}</p>${G.i===4?`<p><b>${t.gEnd(G.off)}</b></p>`:''}<button class="go">${G.i===4?t.again:t.next}</button>`}
+$('gq').onclick=e=>{const g=e.target.dataset.g;if(g===undefined||G.me!==null)return;G.me=+g;G.off+=Math.abs(G.me-Math.round(clim.provinces[G.q[G.i]-1].ground*10));game()};
+$('ga').onclick=e=>{if(e.target.tagName!=='BUTTON')return;if(G.i===4)newGame();else{G.i++;G.me=null;game()}};
+
+/* ---------- report card ---------- */
+function report(){const t=T[L],f=val.forecast_6_days,X=p=>64+p*430,Yy=p=>280-p*260;
+ const ser=[[val.fall.reliability,'#fff'],[val.ground.reliability,'#FFC62E'],[f.reliability,'#6FB4FF']];
+ let s=`<path d="M64 20V280H494" fill="none" stroke="#FFF1DC" stroke-width="1.5"/><path d="M64 280L494 20" stroke="#FFF1DC" stroke-dasharray="5 6" stroke-width="2"/>`;
+ for(const v of[0,.5,1])s+=`<text x="${X(v)}" y="300" text-anchor="middle">${pct(v)}</text><text x="56" y="${Yy(v)+5}" text-anchor="end">${pct(v)}</text>`;
+ s+=`<text x="279" y="322" text-anchor="middle">${t.ax[0]}</text><text transform="translate(14 150) rotate(-90)" text-anchor="middle">${t.ax[1]}</text>`;
+ ser.forEach(([r,c],k)=>{for(const q of r)if(q.n>=30)s+=k===0?`<circle cx="${X(q.said)}" cy="${Yy(q.happened)}" r="7" fill="${c}"/>`:k===1?`<rect x="${X(q.said)-6}" y="${Yy(q.happened)-6}" width="12" height="12" fill="${c}"/>`:`<path d="M${X(q.said)} ${Yy(q.happened)-9}l9 16h-18z" fill="${c}"/>`});
+ $('rel').innerHTML=s;$('rel').setAttribute('aria-label',t.relT);
+ const S=val.forecast_6_days.province_centres,F=val.forecast_fall_6_days.all_places,bar=(n,v,me)=>`<div>${n}</div><u class="${me?'me':''}" style="width:${v/.16*100}%"></u><b>${num(v,3)}</b>`,tr=L==='tr';
+ $('rL').textContent=tr?`Geçen kışın 12 gerçek tahminini (Aralık 2025–Şubat 2026, 6 gün önceden) geri açıp uydu görüntüsüyle karşılaştırdık. Hata, her yılın ortalamasını söylemekten %${num(S.model.bss*100)} daha azdı. Tek kış ve 12 tahmin az sayıdır: kazancın gerçek değeri %${num(S.model.bss_ci[0]*100)} ile %${num(S.model.bss_ci[1]*100)} arasında olabilir.`:`We reopened 12 real forecasts from last winter (December 2025–February 2026, 6 days ahead) and compared them with the satellite. The error was ${num(S.model.bss*100)}% smaller than when always saying the usual chance. One winter and 12 forecasts are few: the true gain may be anywhere from ${num(S.model.bss_ci[0]*100)}% to ${num(S.model.bss_ci[1]*100)}%.`;
+ $('skill').innerHTML=(tr?'<h3>Kim daha az yanıldı?</h3><p class="note">Yerdeki kar, 81 il merkezi, 6 gün önceden. Çubuk ne kadar kısaysa o kadar iyi (Brier puanı).</p>':'<h3>Who was wrong the least?</h3><p class="note">Snow on the ground, 81 province centres, 6 days ahead. Shorter bars are better (Brier score).</p>')
+ +'<div class="sk">'+bar(tr?'Bu sayfa':'This page',S.model.brier,1)+bar(tr?'Her yılın ortalamasını söylemek':'Always saying the usual chance',S.climatology.brier)+bar(tr?'“Bugün nasılsa öyle kalır” demek':'Saying “it will stay as it is today”',S.same_as_today.brier)+bar(tr?'Bilgisayar modelini düzeltmeden okumak':'Reading the computer model without correction',S.ensemble_raw.brier)+'</div>'
+ +(tr?`<p>Yağan karı 53 havalimanının hava raporuyla sınadık. Her yılın ortalamasına göre hata %${num(F.model.bss*100)} daha az. Ama temkinli kalmışız: ortalama %${num(val.forecast_fall_6_days.said*100)} dedik, gerçekte günlerin %${num(val.forecast_fall_6_days.happened*100)} kadarında kar görüldü.</p>`:`<p>We tested falling snow against the weather reports of 53 airports. The error was ${num(F.model.bss*100)}% smaller than the usual chance. But we were too careful: we said ${num(val.forecast_fall_6_days.said*100)}% on average and snow was seen on ${num(val.forecast_fall_6_days.happened*100)}% of days.</p>`)
+ +(tr?'<p class="note">Soldaki şekilde: beyaz daire, geçmiş kışlarda yağan kar. Sarı kare, geçmiş kışlarda yerdeki kar. Mavi üçgen, 6 gün önceden yapılan gerçek yerdeki kar tahmini. 30’dan az örnekli noktalar çizilmedi.</p>':'<p class="note">In the chart: white circles, falling snow in past winters. Yellow squares, snow on the ground in past winters. Blue triangles, real 6-day forecasts of snow on the ground. Points with fewer than 30 cases are left out.</p>');
+}
+const R=[['Akyürek 2023','10.3390/geosciences13100311','Understanding the snow cover climatology over Turkey from ERA5-Land and MODIS. Geosciences',1],['Brier 1950','10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2','Verification of forecasts expressed in terms of probability. Monthly Weather Review'],['Durre & Squires 2015','10.1175/BAMS-D-15-00038.1','White Christmas? An application of NOAA’s 1981–2010 daily normals. BAMS',1],['Evin 2021','10.5194/npg-28-467-2021','Calibrated ensemble forecasts of the height of new snow. Nonlinear Processes in Geophysics'],['Hersbach 2020','10.1002/qj.3803','The ERA5 global reanalysis. QJRMS'],['Jennings 2018','10.1038/s41467-018-03629-7','Spatial variation of the rain–snow temperature threshold. Nature Communications'],['Joslyn 2009','10.1175/2008BAMS2509.1','Probability of precipitation: end-user understanding. BAMS'],['Klein 1959','10.1175/1520-0469(1959)016%3C0672:OPOFDM%3E2.0.CO;2','Objective prediction of five-day mean temperatures during winter. J. Meteorology'],['Kouki 2023','10.5194/tc-17-5007-2023','Snow cover in ERA5 and ERA5-Land against satellites. The Cryosphere'],['Meder 2021','10.1111/tops.12564','Developmental trajectories in the understanding of everyday uncertainty terms. Topics in Cognitive Science',1],['Nousu 2019','10.5194/npg-26-339-2019','Statistical post-processing of ensemble forecasts of the height of new snow. Nonlinear Processes in Geophysics'],['Ruggeri 2018','10.1111/bjdp.12233','Icon arrays help younger children’s proportional reasoning. British J. of Developmental Psychology'],['Stephens 2019','10.5194/gc-2-101-2019','The Met Office Weather Game. Geoscience Communication']];
+function texts(){const tr=L==='tr';
+$('how').innerHTML=tr?`<ol><li><b>Gökyüzüne baktık.</b> NOAA’nın IMS uydu haritasından 22 yılbaşında 914 il ve ilçe merkezinde kar olup olmadığını, 113 istasyonun raporundan 35 kışta kar yağıp yağmadığını aldık.</li><li><b>Havayla karı eşleştirdik.</b> Sıcaklık, yağış, kar yükü ve yükseklik verilince “burada kar görülür mü?” sorusuna yanıt veren iki istatistik modeli (lojistik regresyon) kurduk. Bir kışı sınarken o kışı modele hiç göstermedik.</li><li><b>Aynı modeli iki kez kullandık.</b> 36 geçmiş kışın havasını verince “her yıl”, Avrupa Merkezi’nin (ECMWF) 50 senaryosunu verince “bu yıl” ortaya çıktı. İkisi aynı dili konuştuğu için karşılaştırılabilir.</li><li><b>Yapay zekâ yarışı.</b> Daha karmaşık bir makine öğrenmesi yöntemi (gradient boosting) yağan karda biraz daha iyiydi (Brier ${num(val.fall.all_places.gradient_boosting.brier,3)}, bizimki ${num(val.fall.all_places.model.brier,3)}), yerdeki karda daha iyi değildi (${num(val.ground.all_places.gradient_boosting.brier,3)}, bizimki ${num(val.ground.all_places.model.brier,3)}). Açıklanabilir olanı seçtik.</li></ol>
+<h3>Nerede yanılabiliriz?</h3><ul><li>Uydu bir noktayı değil, yaklaşık 4 kilometrelik bir kareyi görür. Dar vadilerde ve kıyıda şaşabilir.</li><li>“Yerde kar var” burada uydunun kar görmesidir, belirli bir santimetre değildir. Bu yüzden 2,5 cm sınırı kullanan haritalarla sayılar aynı çıkmaz.</li><li>Rengin tamamı il merkezinindir. İlin dağları çok daha karlı olabilir.</li><li>Tahmin yalnızca bir kışta, 6 gün önceden sınandı. Yağmur, güneş ve bulut payları gerçek tahminde sınanmadı.</li><li>İstanbul’da deniz etkisi karı küçük ölçeklidir, 50 senaryo onu kaçırabilir.</li></ul><p class="note">Bu bir öğrenme sayfasıdır. Yola çıkmadan önce Meteoroloji Genel Müdürlüğü’nün uyarılarına bak.</p>`:`<ol><li><b>We looked at the sky.</b> NOAA’s IMS satellite map told us whether 914 province and district centres had snow on 22 New Years. Reports from 113 weather stations told us whether snow fell in 35 winters.</li><li><b>We matched weather and snow.</b> Two statistical models (logistic regression) answer “would people see snow here?” from temperature, precipitation, snow load and height. A winter being tested was never shown to the model.</li><li><b>We used the same model twice.</b> Fed with 36 past winters it gives “a usual year”; fed with 50 scenarios from the European Centre (ECMWF) it gives “this year”. Both speak the same language, so they can be compared.</li><li><b>A machine-learning race.</b> A more complex method (gradient boosting) was slightly better for falling snow (Brier ${num(val.fall.all_places.gradient_boosting.brier,3)} against ${num(val.fall.all_places.model.brier,3)}) and not better for snow on the ground (${num(val.ground.all_places.gradient_boosting.brier,3)} against ${num(val.ground.all_places.model.brier,3)}). We kept the one that can be explained.</li></ol>
+<h3>Where can we be wrong?</h3><ul><li>The satellite sees squares of about 4 km, not a point. Narrow valleys and coasts can fool it.</li><li>“Snow on the ground” here means the satellite saw snow, not a certain depth. Maps that use a 2.5 cm limit give other numbers.</li><li>The whole colour belongs to the province centre. Its mountains can be much snowier.</li><li>The forecast was tested in one winter only, 6 days ahead. The shares of rain, sun and cloud were not tested in real forecasts.</li><li>Sea-effect snow in Istanbul is small in scale and the 50 scenarios can miss it.</li></ul><p class="note">This is a learning page. Before you travel, check the warnings of the Turkish State Meteorological Service (MGM).</p>`;
+$('teach').innerHTML=tr?`<p><b>Hedef:</b> Öğrenci “%30 kar ihtimali” cümlesini kendi sözleriyle açıklar ve bir ilin sayısını yükseklik ya da denizle ilişkilendirir.</p><ol><li><b>3 dakika, soru:</b> “Hava durumu %30 kar dedi ve kar yağdı. Tahmin yanlış mıydı?” Eller kalksın, cevap verme.</li><li><b>7 dakika, oyun:</b> İkişerli gruplar “Önce sen tahmin et” oyununu oynar. Her il için tahminden önce bir gerekçe yazar.</li><li><b>3 dakika, karşılaştırma:</b> Aynı ilde “Bu yıl” ve “Her yıl” düğmelerine bakın. Neden farklı?</li><li><b>2 dakika, çıkış kartı:</b> “%30 kar ihtimali ne demektir?”</li></ol><p><b>Beklenen cevap:</b> Buna benzeyen 10 günün yaklaşık 3’ünde kar yağar, 7’sinde yağmaz. Kar yağması tahmini yanlış yapmaz.</p><p class="note">Bu etkinlik henüz gerçek bir sınıfta denenmedi.</p>`:`<p><b>Goal:</b> The learner explains “30% chance of snow” in their own words and links a province’s number to height or sea.</p><ol><li><b>3 minutes, question:</b> “The forecast said 30% and it snowed. Was it wrong?” Hands up, give no answer yet.</li><li><b>7 minutes, game:</b> Pairs play “You guess first” and write one reason before each guess.</li><li><b>3 minutes, compare:</b> For one province, look at “This year” and “A usual year”. Why do they differ?</li><li><b>2 minutes, exit card:</b> “What does a 30% chance of snow mean?”</li></ol><p><b>Model answer:</b> On about 3 of 10 days like this it snows, on 7 it does not. Snow does not make the forecast wrong.</p><p class="note">This activity has not been tried in a real classroom yet.</p>`;
+$('refs').innerHTML='<ul>'+R.map(r=>`<li><a href="https://doi.org/${r[1]}">${esc(r[0])}</a>. ${esc(r[2])}.${r[3]?'':tr?' (tamamı okunmadı)':' (not read in full)'}</li>`).join('')+'</ul><p class="note">'+(tr?'Veri: ECMWF açık tahmin verisi (CC BY 4.0), Copernicus ERA5, NOAA/NSIDC IMS (G02156), NOAA GSOD, Iowa Environmental Mesonet, GeoNames (CC BY 4.0), Natural Earth.':'Data: ECMWF open data (CC BY 4.0), Copernicus ERA5, NOAA/NSIDC IMS (G02156), NOAA GSOD, Iowa Environmental Mesonet, GeoNames (CC BY 4.0), Natural Earth.')+'</p>';
+const d=live&&live.days.find(x=>x.date.slice(5)==='01-01');
+$('all').innerHTML='<table><thead><tr>'+T[L].th.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+clim.provinces.map((c,i)=>`<tr><td class="name">${esc(c.name)}</td><td>${d?pct(d.fall[i]):'–'}</td><td>${d?pct(d.ground[i]):'–'}</td><td>${pct(c.fall)}</td><td>${pct(c.ground)}</td><td>${c.sat.reduce((a,b)=>a+b)} / 22</td></tr>`).join('')+'</tbody></table>'}
+
+/* ---------- controls ---------- */
+const date=(s,o)=>new Intl.DateTimeFormat(L==='tr'?'tr-TR':'en-GB',{timeZone:'UTC',...o}).format(new Date(s+'T00:00Z'));
+function controls(){const t=T[L];document.documentElement.lang=L;document.title=t.title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('lt').setAttribute('aria-pressed',L==='tr');$('le').setAttribute('aria-pressed',L==='en');
+ for(const k of['when','what'])$(k).innerHTML=t[k].map((x,i)=>`<button data-i="${i}" aria-pressed="${st[k]===i}"${k==='when'&&i===0&&!live?' hidden':''}>${x}</button>`).join('');
+ $('days').hidden=!live||st.when;$('days').style.display=!live||st.when?'none':'';
+ const sx=$('days').scrollLeft;if(live)$('days').innerHTML=live.days.map((d,i)=>`<button data-i="${i}" aria-pressed="${st.day===i}">${date(d.date,{day:'numeric',month:'long'})}<small>${d.date.endsWith('12-31')?t.eve:d.date.endsWith('01-01')?t.ny:date(d.date,{weekday:'long'})}</small></button>`).join('');
+ $('days').scrollLeft=sx;$('pick').innerHTML=clim.provinces.slice().sort((a,b)=>a.name.localeCompare(b.name,'tr')).map(c=>`<option value="${c.plate}"${c.plate===st.p?' selected':''}>${esc(c.name)}</option>`).join('');
+ $('src').textContent=st.when===0&&live?t.src(date(live.run.slice(0,10),{day:'numeric',month:'long',year:'numeric'}),50):t.srcC;
+ const age=live?Math.floor((Date.now()-new Date(live.run.replace('T00:00Z','T00:00:00Z')))/864e5):0;$('stale').hidden=!!live&&age<3;$('stale').textContent=live?t.stale(age):t.noLive}
+function top5(){const t=T[L],f=(k,h)=>`<div><h3>${h}</h3>${clim.provinces.map(c=>[c.name,vals(c.plate)[k]]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,p])=>`<div>${esc(n)}<u style="width:${Math.max(1,p*100)}%"></u><b>${short(p)}</b></div>`).join('')}</div>`;$('top').innerHTML=f('fall',t.top[0])+f('ground',t.top[1])}
+function view(){controls();top5();if(stitch.length)paint();panel()}
+function lang(l){L=l;try{localStorage.nyLang=l}catch(e){}view();texts();report();game()}
+$('lt').onclick=()=>lang('tr');$('le').onclick=()=>lang('en');
+for(const k of['when','what'])$(k).onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;st[k]=+i;view();$(k).children[i].focus()};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('days').scrollLeft;st.day=+b.dataset.i;view();$('days').scrollLeft=x;$('days').children[st.day].focus({preventScroll:true})};
+$('pick').onchange=e=>{st.p=+e.target.value;overlay();panel()};
+$('map').onclick=e=>{const p=e.target.dataset.p;if(p){st.p=+p;$('pick').value=p;overlay();panel()}};
+Promise.all(['climatology.json','map.json','validation.json'].map(get)).then(async a=>{[clim,map,val]=a;
+ try{live=await get('live.json');const now=new Date().toISOString().slice(0,10);if(live.days[live.days.length-1].date<now)live=null}catch(e){live=null}
+ if(live){const n=live.days.findIndex(d=>d.date.endsWith('01-01'));st.day=n<0?0:n}else st.when=1;
+ controls();top5();knit();panel();texts();report();newGame();const on=$('days').querySelector('[aria-pressed=true]');if(on)$('days').scrollLeft=on.offsetLeft-$('days').offsetLeft-40;
+ let w=W;new ResizeObserver(()=>{const c=$('map').clientWidth;if(Math.abs(c-w)>2){w=c;knit()}}).observe($('map'))
+}).catch(()=>{$('src').textContent=L==='tr'?'Harita verisi yüklenemedi. Sayfayı yenile.':'The map data did not load. Reload the page.'});
+}
+</script>
+</body></html>

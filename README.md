@@ -8,6 +8,7 @@ Cold air blows over the warm Black Sea, picks up moisture, and drops it as snow 
 | What | For whom | Link |
 |---|---|---|
 | ⛄ **Snow Day Board** | Kids and curious grown-ups. Move the dials and see if school closes, if the snowman stands, and if a snowball fight works. | [Open the board](https://cyamanlar.github.io/turkey-sea-effect-snow/snow-day-board.html) |
+| 🧶 **New Year Snow Blanket** | Everyone. A knitted map of 81 provinces: every stitch is one possible weather. This year's forecast, the usual chance, a guessing game and a report card. Turkish and English. | [Open the blanket](https://cyamanlar.github.io/turkey-sea-effect-snow/new-year-snow.html) |
 | 🎓 **Sea-Effect Snow Workshop** | Students. Eight short steps, a threshold lab and a quiz. | [Open the workshop](https://cyamanlar.github.io/turkey-sea-effect-snow/learning-screen.html) |
 
 You can also open `snow-day-board.html` or `learning-screen.html` straight from this repo in any browser.
@@ -19,7 +20,8 @@ You can also open `snow-day-board.html` or `learning-screen.html` straight from 
 - `data/extremes.csv`: every number in the figures, with its source.
 - `src/ml_pipeline.py`: a small machine-learning demo. It compares two simple rules with logistic regression and gradient boosting.
 - `src/climate_trend.py` + `data/download_era5.py`: scripts that download real ERA5 data for Türkiye and compute climate trends.
-- `snow-day-board.html`, `learning-screen.html`: the two interactive pages.
+- `snow-day-board.html`, `learning-screen.html`, `new-year-snow.html`: the interactive pages.
+- `newyear/`: data, model and daily forecast behind the New Year map. Methods, scores and limits are in `newyear/METHODS.md`.
 
 ## Cool facts from the data
 

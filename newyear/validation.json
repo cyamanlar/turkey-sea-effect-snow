@@ -1,0 +1,617 @@
+{
+ "ground": {
+  "n": 140756,
+  "places": 914,
+  "winters": 22,
+  "all_places": {
+   "model": {
+    "brier": 0.082,
+    "bss": 0.434,
+    "bss_ci": [
+     0.335,
+     0.506
+    ],
+    "auc": 0.941
+   },
+   "climatology": {
+    "brier": 0.146,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.79
+   },
+   "era5_raw": {
+    "brier": 0.182,
+    "bss": -0.251,
+    "bss_ci": [
+     -0.577,
+     -0.027
+    ],
+    "auc": 0.817
+   },
+   "weather_only": {
+    "brier": 0.095,
+    "bss": 0.345,
+    "bss_ci": [
+     0.22,
+     0.432
+    ],
+    "auc": 0.921
+   },
+   "weather_only_new_provinces": {
+    "brier": 0.093,
+    "bss": 0.362,
+    "bss_ci": [
+     0.245,
+     0.444
+    ],
+    "auc": 0.924
+   },
+   "gradient_boosting": {
+    "brier": 0.091,
+    "bss": 0.377,
+    "bss_ci": [
+     0.27,
+     0.454
+    ],
+    "auc": 0.93
+   }
+  },
+  "province_centres": {
+   "model": {
+    "brier": 0.08,
+    "bss": 0.433,
+    "bss_ci": [
+     0.336,
+     0.507
+    ],
+    "auc": 0.94
+   },
+   "climatology": {
+    "brier": 0.141,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.781
+   },
+   "era5_raw": {
+    "brier": 0.177,
+    "bss": -0.253,
+    "bss_ci": [
+     -0.594,
+     -0.016
+    ],
+    "auc": 0.823
+   },
+   "weather_only": {
+    "brier": 0.087,
+    "bss": 0.379,
+    "bss_ci": [
+     0.269,
+     0.463
+    ],
+    "auc": 0.931
+   },
+   "weather_only_new_provinces": {
+    "brier": 0.085,
+    "bss": 0.399,
+    "bss_ci": [
+     0.298,
+     0.477
+    ],
+    "auc": 0.935
+   },
+   "gradient_boosting": {
+    "brier": 0.084,
+    "bss": 0.401,
+    "bss_ci": [
+     0.303,
+     0.473
+    ],
+    "auc": 0.936
+   }
+  },
+  "reliability": [
+   {
+    "said": 0.023,
+    "happened": 0.022,
+    "n": 80203
+   },
+   {
+    "said": 0.144,
+    "happened": 0.161,
+    "n": 10420
+   },
+   {
+    "said": 0.248,
+    "happened": 0.292,
+    "n": 6489
+   },
+   {
+    "said": 0.348,
+    "happened": 0.388,
+    "n": 5141
+   },
+   {
+    "said": 0.45,
+    "happened": 0.463,
+    "n": 4670
+   },
+   {
+    "said": 0.55,
+    "happened": 0.538,
+    "n": 4569
+   },
+   {
+    "said": 0.651,
+    "happened": 0.65,
+    "n": 4674
+   },
+   {
+    "said": 0.751,
+    "happened": 0.736,
+    "n": 5154
+   },
+   {
+    "said": 0.853,
+    "happened": 0.82,
+    "n": 6529
+   },
+   {
+    "said": 0.96,
+    "happened": 0.947,
+    "n": 12907
+   }
+  ]
+ },
+ "fall": {
+  "n": 18266,
+  "places": 113,
+  "winters": 35,
+  "all_places": {
+   "model": {
+    "brier": 0.041,
+    "bss": 0.533,
+    "bss_ci": [
+     0.46,
+     0.599
+    ],
+    "auc": 0.962
+   },
+   "climatology": {
+    "brier": 0.087,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.713
+   },
+   "era5_raw": {
+    "brier": 0.103,
+    "bss": -0.185,
+    "bss_ci": [
+     -0.524,
+     0.084
+    ],
+    "auc": 0.848
+   },
+   "model_new_stations": {
+    "brier": 0.041,
+    "bss": 0.533,
+    "bss_ci": [
+     0.46,
+     0.599
+    ],
+    "auc": 0.962
+   },
+   "gradient_boosting": {
+    "brier": 0.039,
+    "bss": 0.548,
+    "bss_ci": [
+     0.483,
+     0.605
+    ],
+    "auc": 0.964
+   }
+  },
+  "reliability": [
+   {
+    "said": 0.013,
+    "happened": 0.012,
+    "n": 14910
+   },
+   {
+    "said": 0.143,
+    "happened": 0.161,
+    "n": 814
+   },
+   {
+    "said": 0.247,
+    "happened": 0.269,
+    "n": 405
+   },
+   {
+    "said": 0.351,
+    "happened": 0.365,
+    "n": 285
+   },
+   {
+    "said": 0.447,
+    "happened": 0.449,
+    "n": 272
+   },
+   {
+    "said": 0.549,
+    "happened": 0.577,
+    "n": 253
+   },
+   {
+    "said": 0.651,
+    "happened": 0.61,
+    "n": 259
+   },
+   {
+    "said": 0.75,
+    "happened": 0.727,
+    "n": 275
+   },
+   {
+    "said": 0.85,
+    "happened": 0.838,
+    "n": 328
+   },
+   {
+    "said": 0.951,
+    "happened": 0.948,
+    "n": 465
+   }
+  ]
+ },
+ "rain": {
+  "n": 16400,
+  "brier": 0.082,
+  "auc": 0.949
+ },
+ "forecast_6_days": {
+  "runs": [
+   "2025-12-05",
+   "2025-12-12",
+   "2025-12-19",
+   "2025-12-26",
+   "2026-01-02",
+   "2026-01-09",
+   "2026-01-16",
+   "2026-01-23",
+   "2026-01-30",
+   "2026-02-06",
+   "2026-02-13",
+   "2026-02-20"
+  ],
+  "n": 10968,
+  "all_places": {
+   "model": {
+    "brier": 0.08,
+    "bss": 0.248,
+    "bss_ci": [
+     0.176,
+     0.353
+    ],
+    "auc": 0.944
+   },
+   "before_recalibration": {
+    "brier": 0.092,
+    "bss": 0.14,
+    "bss_ci": [
+     0.014,
+     0.264
+    ],
+    "auc": 0.946
+   },
+   "ensemble_raw": {
+    "brier": 0.171,
+    "bss": -0.606,
+    "bss_ci": [
+     -1.125,
+     -0.273
+    ],
+    "auc": 0.911
+   },
+   "same_as_today": {
+    "brier": 0.132,
+    "bss": -0.24,
+    "bss_ci": [
+     -0.607,
+     0.17
+    ],
+    "auc": 0.821
+   },
+   "climatology": {
+    "brier": 0.106,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.878
+   }
+  },
+  "province_centres": {
+   "model": {
+    "brier": 0.079,
+    "bss": 0.263,
+    "bss_ci": [
+     0.163,
+     0.359
+    ],
+    "auc": 0.945
+   },
+   "before_recalibration": {
+    "brier": 0.085,
+    "bss": 0.21,
+    "bss_ci": [
+     0.047,
+     0.329
+    ],
+    "auc": 0.947
+   },
+   "ensemble_raw": {
+    "brier": 0.158,
+    "bss": -0.472,
+    "bss_ci": [
+     -1.145,
+     -0.054
+    ],
+    "auc": 0.915
+   },
+   "same_as_today": {
+    "brier": 0.133,
+    "bss": -0.233,
+    "bss_ci": [
+     -0.555,
+     0.17
+    ],
+    "auc": 0.819
+   },
+   "climatology": {
+    "brier": 0.108,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.87
+   }
+  },
+  "reliability": [
+   {
+    "said": 0.018,
+    "happened": 0.013,
+    "n": 6524
+   },
+   {
+    "said": 0.146,
+    "happened": 0.19,
+    "n": 821
+   },
+   {
+    "said": 0.249,
+    "happened": 0.296,
+    "n": 533
+   },
+   {
+    "said": 0.35,
+    "happened": 0.381,
+    "n": 443
+   },
+   {
+    "said": 0.451,
+    "happened": 0.496,
+    "n": 375
+   },
+   {
+    "said": 0.549,
+    "happened": 0.546,
+    "n": 366
+   },
+   {
+    "said": 0.648,
+    "happened": 0.612,
+    "n": 387
+   },
+   {
+    "said": 0.752,
+    "happened": 0.704,
+    "n": 379
+   },
+   {
+    "said": 0.853,
+    "happened": 0.842,
+    "n": 431
+   },
+   {
+    "said": 0.958,
+    "happened": 0.935,
+    "n": 709
+   }
+  ],
+  "per_run": [
+   {
+    "run": "2025-12-05",
+    "said": 0.035,
+    "happened": 0.0,
+    "brier": 0.012
+   },
+   {
+    "run": "2025-12-12",
+    "said": 0.076,
+    "happened": 0.062,
+    "brier": 0.044
+   },
+   {
+    "run": "2025-12-19",
+    "said": 0.06,
+    "happened": 0.025,
+    "brier": 0.041
+   },
+   {
+    "run": "2025-12-26",
+    "said": 0.322,
+    "happened": 0.457,
+    "brier": 0.149
+   },
+   {
+    "run": "2026-01-02",
+    "said": 0.306,
+    "happened": 0.432,
+    "brier": 0.128
+   },
+   {
+    "run": "2026-01-09",
+    "said": 0.403,
+    "happened": 0.432,
+    "brier": 0.147
+   },
+   {
+    "run": "2026-01-16",
+    "said": 0.472,
+    "happened": 0.444,
+    "brier": 0.105
+   },
+   {
+    "run": "2026-01-23",
+    "said": 0.231,
+    "happened": 0.309,
+    "brier": 0.129
+   },
+   {
+    "run": "2026-01-30",
+    "said": 0.223,
+    "happened": 0.198,
+    "brier": 0.07
+   },
+   {
+    "run": "2026-02-06",
+    "said": 0.129,
+    "happened": 0.173,
+    "brier": 0.049
+   },
+   {
+    "run": "2026-02-13",
+    "said": 0.114,
+    "happened": 0.123,
+    "brier": 0.046
+   },
+   {
+    "run": "2026-02-20",
+    "said": 0.14,
+    "happened": 0.086,
+    "brier": 0.031
+   }
+  ]
+ },
+ "forecast_fall_6_days": {
+  "n": 580,
+  "airports": 53,
+  "snow_reports": 92,
+  "all_places": {
+   "model": {
+    "brier": 0.078,
+    "bss": 0.344,
+    "bss_ci": [
+     0.129,
+     0.555
+    ],
+    "auc": 0.928
+   },
+   "ensemble_raw": {
+    "brier": 0.092,
+    "bss": 0.222,
+    "bss_ci": [
+     -0.107,
+     0.5
+    ],
+    "auc": 0.895
+   },
+   "climatology": {
+    "brier": 0.118,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.778
+   }
+  },
+  "said": 0.114,
+  "happened": 0.159,
+  "reliability": [
+   {
+    "said": 0.019,
+    "happened": 0.03,
+    "n": 436
+   },
+   {
+    "said": 0.144,
+    "happened": 0.349,
+    "n": 43
+   },
+   {
+    "said": 0.254,
+    "happened": 0.462,
+    "n": 26
+   },
+   {
+    "said": 0.358,
+    "happened": 0.5,
+    "n": 22
+   },
+   {
+    "said": 0.464,
+    "happened": 0.25,
+    "n": 8
+   },
+   {
+    "said": 0.559,
+    "happened": 0.667,
+    "n": 9
+   },
+   {
+    "said": 0.643,
+    "happened": 0.909,
+    "n": 11
+   },
+   {
+    "said": 0.767,
+    "happened": 0.889,
+    "n": 9
+   },
+   {
+    "said": 0.856,
+    "happened": 1.0,
+    "n": 9
+   },
+   {
+    "said": 0.936,
+    "happened": 0.857,
+    "n": 7
+   }
+  ]
+ },
+ "change_in_snowfall": {
+  "first_18_winters": 0.139,
+  "last_18_winters": 0.157,
+  "difference_ci": [
+   -0.063,
+   0.098
+  ]
+ },
+ "model_vs_satellite_count": {
+  "mean_abs_diff": 0.039,
+  "corr": 0.98
+ }
+}

@@ -1,0 +1,23 @@
+name: New Year snow, daily forecast
+on:
+  schedule:
+    - cron: "20 9 * 1,12 *"     # 12:20 in Tuerkiye, after the 00 UTC ECMWF ensemble is online
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy pandas requests eccodes
+      - run: python newyear/live.py
+      - name: Save the new forecast
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add newyear/live.json
+          git diff --cached --quiet || (git commit -m "New Year snow: daily forecast" && git push)
