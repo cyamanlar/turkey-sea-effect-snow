@@ -251,7 +251,9 @@ $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$(
 $('pick').onchange=e=>{st.p=+e.target.value;overlay();panel()};
 $('map').onclick=e=>{const p=e.target.dataset.p;if(p){st.p=+p;$('pick').value=p;overlay();panel()}};
 Promise.all(['climatology.json','map.json','validation.json'].map(get)).then(async a=>{[clim,map,val]=a;
- try{live=await get('live.json');const now=new Date().toISOString().slice(0,10);if(live.days[live.days.length-1].date<now)live=null}catch(e){live=null}
+ /* on GitHub Pages the daily forecast is read from the repository itself: a commit made by the daily job does not rebuild the site */
+  const raw=()=>location.hostname.endsWith('.github.io')?fetch('https://raw.githubusercontent.com/cyamanlar/turkey-sea-effect-snow/main/newyear/live.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.reject();
+ try{live=await raw().catch(()=>get('live.json'));const now=new Date().toISOString().slice(0,10);if(live.days[live.days.length-1].date<now)live=null}catch(e){live=null}
  if(live){const n=live.days.findIndex(d=>d.date.endsWith('01-01'));const td=new Date().toISOString().slice(0,10);st.day=n>=0&&live.days[n].date>=td?n:live.days.findIndex(show);if(st.day<0){live=null;st.when=1}}else st.when=1;
  controls();top5();knit();panel();texts();report();newGame();const on=$('days').querySelector('[aria-pressed=true]');if(on)$('days').scrollLeft=on.offsetLeft-$('days').offsetLeft-40;
  let w=W;new ResizeObserver(()=>{const c=$('map').clientWidth;if(Math.abs(c-w)>2){w=c;knit()}}).observe($('map'))

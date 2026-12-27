@@ -1,7 +1,8 @@
 name: New Year snow, daily forecast
 on:
   schedule:
-    - cron: "20 9 * 1,12 *"     # 12:20 in Tuerkiye, after the 00 UTC ECMWF ensemble is online
+    - cron: "20 9 * 1,12 *"     # 12:20 in Tuerkiye
+    - cron: "20 13 * 1,12 *"    # 16:20, in case the 00 UTC ECMWF ensemble was late
   workflow_dispatch:
 permissions:
   contents: write
