@@ -68,7 +68,7 @@ Change in time: the modelled chance of falling snow, averaged over the 81 centre
 
 ## How the page shows chance
 
-The card for children answers one question with ten pictures and one sentence. Percentages appear only in the parts for grown-ups. Reasons: icon arrays first, counts next and percentages last ([Gigerenzer et al. 2021](https://doi.org/10.1037/xge0000979)); uncertainty words settle at about age 9 ([Meder et al. 2021](https://doi.org/10.1111/tops.12564)); a chance should name its reference class ([Juanchich & Sirota 2018](https://doi.org/10.1080/20445911.2018.1553884)); adults decide better with explicit percentages ([Stephens et al. 2019](https://doi.org/10.5194/gc-2-101-2019)).
+The card answers one question at a time: one large percentage, ten pictures and one sentence that say the same thing, and the usual chance for comparison. Reasons: icon arrays first, counts next and percentages last ([Gigerenzer et al. 2021](https://doi.org/10.1037/xge0000979)); uncertainty words settle at about age 9 ([Meder et al. 2021](https://doi.org/10.1111/tops.12564)); a chance should name its reference class ([Juanchich & Sirota 2018](https://doi.org/10.1080/20445911.2018.1553884)); adults decide better with explicit percentages ([Stephens et al. 2019](https://doi.org/10.5194/gc-2-101-2019)).
 
 ## Run
 
