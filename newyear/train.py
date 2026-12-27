@@ -91,7 +91,7 @@ def reliability(p, y):
 S = Y.sum((0, 1))
 clim_g = ((S[None] - Y.sum(1) + .5) / (21 * 7 + 1))[:, None, :].repeat(7, 1).ravel()
 perm = rng.permutation(np.arange(1, 82)); fold9 = np.zeros(82, int); fold9[perm] = np.arange(81) % 9
-GB = lambda leaf, ms: (lambda: HistGradientBoostingClassifier(max_iter=150, learning_rate=.05, max_leaf_nodes=leaf, min_samples_leaf=ms))
+GB = lambda leaf, ms: (lambda: HistGradientBoostingClassifier(random_state=0, max_iter=150, learning_rate=.05, max_leaf_nodes=leaf, min_samples_leaf=ms))
 pred_g = {"model": cv(zp, yg, wg, LR), "climatology": clim_g, "era5_raw": (SDp[G0:] >= 3).ravel().astype(float),
           "weather_only": cv(zg, yg, wg, LR), "weather_only_new_provinces": cv(zg, yg, fold9[prov], LR),
           "gradient_boosting": cv(xg, yg, wg, GB(15, 300))}
@@ -161,6 +161,19 @@ if os.path.exists(C + "hind.npz"):
     val["forecast_6_days"] = {"runs": [str(r) for r in h["run"]], "n": int(obs.size), "all_places": scores(fl, obs.ravel(), ref, ww),
         "province_centres": scores(fl, obs.ravel(), ref, ww, np.tile(P.centre.values, len(pf))), "reliability": reliability(pf.ravel(), obs.ravel()),
         "per_run": [dict(run=str(h["run"][i]), said=r3(pf[i, cen].mean()), happened=r3(obs[i, cen].mean()), brier=r3(brier(pf[i, cen], obs[i, cen]))) for i in range(len(pf))]}
+
+    # the same 12 target days, forecast 3 and 9 days ahead; the recalibration of day 6 is carried over unchanged
+    for lead in (3, 9):
+        f = C + f"hind_lead{lead}.npz"
+        if not os.path.exists(f):
+            continue
+        q3 = np.load(f); X = F.x_ground(I(q3["sd"]), I(q3["sf24"]), I(q3["sf72"]), I(q3["t"]), dz, P.elev.values)
+        p3 = F.sigmoid((X - mg) / sg @ m2.coef_[0][:len(mg)] + m2.intercept_[0] + ub).mean(1); r = np.zeros_like(p3)
+        for i in range(len(p3)):
+            k = np.arange(len(p3)) != i
+            r[i] = LogisticRegression(C=1e3).fit(lgt(pre[k]).reshape(-1, 1), obs[k].ravel()).predict_proba(lgt(p3[i]).reshape(-1, 1))[:, 1]
+        val[f"forecast_{lead}_days"] = {"province_centres": scores({"model": r.ravel(), "before_recalibration": p3.ravel(), "climatology": fl["climatology"]},
+            obs.ravel(), "climatology", ww, np.tile(P.centre.values, len(pf))), "said": r3(r[:, cen].mean()), "happened": r3(obs[:, cen].mean())}
 
     # falling snow, day 6, against the airports' own weather reports
     mt = pd.read_csv(C + "metar.csv"); days = [str((pd.Timestamp(str(r)) + pd.Timedelta(days=5)).date()) for r in h["run"]]

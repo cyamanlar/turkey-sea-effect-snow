@@ -62,7 +62,7 @@ def era5(out):
 
     starts = [dt.datetime(y, 12, 26) for y in range(1990, 2026)]
     H = lambda h: dt.timedelta(hours=h)
-    plan = {"snowfall": range(1, 241), "total_precipitation": range(1, 241), "2m_temperature": range(0, 241, 6),
+    plan = {"snowfall": range(1, 241), "total_precipitation": range(1, 241), "2m_temperature": range(0, 241, 6), "2m_dewpoint_temperature": range(0, 241, 6),
             "snow_depth": range(0, 241, 24), "total_cloud_cover": [24 * d + h for d in range(3, 10) for h in (6, 9, 12)]}
     for v, hours in plan.items():
         jobs = [(v, s + H(h)) for s in starts for h in hours]

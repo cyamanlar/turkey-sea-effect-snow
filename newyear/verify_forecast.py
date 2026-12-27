@@ -50,6 +50,20 @@ def main(out):
     np.savez_compressed(out + "/hind.npz", **{k: np.array(v) for k, v in keep.items()})
 
 
+def other_leads(out):
+    """The same target days forecast 3 and 9 days ahead -> CACHE_DIR/hind_lead3.npz, hind_lead9.npz"""
+    for lead in (3, 9):
+        keep = {k: [] for k in ("sf24", "sf72", "sd", "t")}; h = lead * 24
+        for r in RUNS:
+            run = r + dt.timedelta(days=LEAD - lead)
+            a72 = ens.field(run, h - 72, "sf") * 1000 if h > 72 else 0
+            a24, a0 = (ens.field(run, s, "sf") * 1000 for s in (h - 24, h))
+            keep["sf24"].append(np.maximum(a0 - a24, 0)); keep["sf72"].append(np.maximum(a0 - a72, 0))
+            keep["sd"].append(ens.field(run, h, "sd") * 1000)
+            keep["t"].append(np.mean([ens.field(run, s, "2t") - 273.15 for s in (h - 18, h - 12, h - 6, h)], axis=0))
+        np.savez_compressed(out + f"/hind_lead{lead}.npz", **{k: np.array(v) for k, v in keep.items()})
+
+
 def metar(out):
     """Snow in the hourly weather reports of Turkish airports (Iowa Environmental Mesonet) on every winter 2025/26 target day."""
     import io, json, pandas as pd
@@ -75,3 +89,4 @@ def metar(out):
 if __name__ == "__main__":
     metar(sys.argv[1])
     main(sys.argv[1])
+    other_leads(sys.argv[1])

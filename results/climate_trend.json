@@ -19,6 +19,12 @@
     "theil_sen": 0.5211416244506837,
     "kendall_p": 2.2953885884469643e-09
   },
+  "black_sea_djf_sst_minus_t850_c": 9.79,
+  "black_sea_djf_sst_minus_t850_c_per_decade": {
+    "ols": -0.11330789208603595,
+    "theil_sen": -0.05461927164900507,
+    "kendall_p": 0.7361484532846096
+  },
   "ml_snow_from_t_and_precip_r2_holdout": -0.48696524176826683,
   "ml_skill_flag": "worse than climatology (holdout R2 < 0): negative result, do not use as evidence"
 }

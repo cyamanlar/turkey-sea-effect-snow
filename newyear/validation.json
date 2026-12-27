@@ -51,12 +51,12 @@
    },
    "gradient_boosting": {
     "brier": 0.091,
-    "bss": 0.377,
+    "bss": 0.378,
     "bss_ci": [
-     0.27,
-     0.454
+     0.271,
+     0.455
     ],
-    "auc": 0.93
+    "auc": 0.931
    }
   },
   "province_centres": {
@@ -107,10 +107,10 @@
    },
    "gradient_boosting": {
     "brier": 0.084,
-    "bss": 0.401,
+    "bss": 0.4,
     "bss_ci": [
      0.303,
-     0.473
+     0.471
     ],
     "auc": 0.936
    }
@@ -211,12 +211,12 @@
    },
    "gradient_boosting": {
     "brier": 0.039,
-    "bss": 0.548,
+    "bss": 0.552,
     "bss_ci": [
-     0.483,
-     0.605
+     0.487,
+     0.61
     ],
-    "auc": 0.964
+    "auc": 0.963
    }
   },
   "reliability": [
@@ -514,6 +514,72 @@
    }
   ]
  },
+ "forecast_3_days": {
+  "province_centres": {
+   "model": {
+    "brier": 0.08,
+    "bss": 0.258,
+    "bss_ci": [
+     0.152,
+     0.377
+    ],
+    "auc": 0.944
+   },
+   "before_recalibration": {
+    "brier": 0.084,
+    "bss": 0.219,
+    "bss_ci": [
+     0.087,
+     0.325
+    ],
+    "auc": 0.946
+   },
+   "climatology": {
+    "brier": 0.108,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.87
+   }
+  },
+  "said": 0.202,
+  "happened": 0.228
+ },
+ "forecast_9_days": {
+  "province_centres": {
+   "model": {
+    "brier": 0.084,
+    "bss": 0.216,
+    "bss_ci": [
+     0.109,
+     0.344
+    ],
+    "auc": 0.939
+   },
+   "before_recalibration": {
+    "brier": 0.085,
+    "bss": 0.207,
+    "bss_ci": [
+     0.038,
+     0.333
+    ],
+    "auc": 0.941
+   },
+   "climatology": {
+    "brier": 0.108,
+    "bss": 0.0,
+    "bss_ci": [
+     0.0,
+     0.0
+    ],
+    "auc": 0.87
+   }
+  },
+  "said": 0.195,
+  "happened": 0.228
+ },
  "forecast_fall_6_days": {
   "n": 580,
   "airports": 53,
@@ -523,8 +589,8 @@
     "brier": 0.078,
     "bss": 0.344,
     "bss_ci": [
-     0.129,
-     0.555
+     0.13,
+     0.56
     ],
     "auc": 0.928
    },
@@ -532,8 +598,8 @@
     "brier": 0.092,
     "bss": 0.222,
     "bss_ci": [
-     -0.107,
-     0.5
+     -0.097,
+     0.508
     ],
     "auc": 0.895
    },
@@ -607,7 +673,7 @@
   "last_18_winters": 0.157,
   "difference_ci": [
    -0.063,
-   0.098
+   0.1
   ]
  },
  "model_vs_satellite_count": {
